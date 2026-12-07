@@ -13,7 +13,11 @@
 #include "ShaderHunter.h"
 #include "Foveation.h"
 #include "QuadViewBlit.h"
+#include "MotionInput.h"
 #include "BufferUploads.h"
+#include "SettingsMenu.h"
+#include "ReticleTextureCache.h"
+#include "LeftReticleMath.h"
 using Microsoft::WRL::ComPtr;
 namespace xr {
 static XrInstance instance{};static XrSystemId system{};static XrSession session{};static XrSpace space{};
@@ -27,6 +31,9 @@ static XrSwapchain aimChain{};static std::vector<XrSwapchainImageD3D11KHR> aimIm
 static ID3D11Texture2D* aimFull{};static std::atomic<uint64_t> aimPublished{};
 static float aimPixelX{},aimPixelY{},aimSize{},aimBounds[4]{};static XrPosef aimPose{};
 static constexpr uint32_t aimPixels=512;
+static XrSwapchain leftAimChain{};static std::vector<XrSwapchainImageD3D11KHR> leftAimImages;static std::vector<bool> leftAimFilled;static DXGI_FORMAT leftAimFormat{};
+static ComPtr<ID3D11Texture2D> bowArtwork;static reticlecache::Header bowArtHeader;static uint64_t bowArtRetry{};static std::atomic<uint64_t> leftAimPublished{};
+static XrPosef leftAimPose{};static XrExtent2Df leftAimSize{};
 static bool anchorMenus{true},menuUIActive{},mainMenuAnchorValid{};static XrPosef menuUIPose{},mainMenuPose{};
 static std::atomic<uint64_t> menuPlacementFrame{},anchorGeneration{};static uint64_t uiAnchorSeen{},mainAnchorSeen{};
 static FlipBlit flipBlit;static DXGI_FORMAT sceneFormat{};
@@ -44,8 +51,8 @@ static std::atomic<bool> quadEnabled{},quadDebug{};
 static quadview::Size cameraSizes[6]{};
 static int focusHorizontal=50,focusVertical=50;
 static int peripheralResolution=40;static uint64_t tuneChangedAt{};
-static quadview::Settings queuedSettings{};static bool tuningQueued{};
-static float focusFeather=.12f;
+static quadview::Settings queuedSettings{};static bool tuningQueued{},tuningEnablesQuad{};
+static std::atomic<float> focusFeather{.12f};
 static Frame pending{};
 static HANDLE frameDone=CreateEventW(nullptr,TRUE,TRUE,nullptr);
 static ComPtr<ID3D11Device> device;static ComPtr<ID3D11DeviceContext> context;
@@ -88,6 +95,25 @@ static bool InstallWriteHooks(){
     hook(33,&SetTargets,(void**)&setTargets);hook(34,&SetTargetsUAV,(void**)&setTargetsUAV);hook(47,&CopyResource,(void**)&copyResource);hook(46,&CopyRegion,(void**)&copyRegion);return ok;
 }
 static bool Check(XrResult r,const char* name){if(XR_FAILED(r)){Log("OpenXR %s failed %d",name,r);return false;}return true;}
+static XrSwapchain settingsChain{};static std::vector<XrSwapchainImageD3D11KHR> settingsImages;
+static std::vector<uint32_t> settingsPixels;static uint64_t settingsRevision{},settingsGeneration{},settingsPoseGeneration=~0ull;
+static std::vector<bool> settingsUploaded;static XrPosef settingsPose{};static bool settingsRGBA{};
+static bool CopySettings(){
+ if(!settingsmenu::Image(settingsPixels,settingsRevision))return false;
+ if(!settingsChain){uint32_t count{};xrEnumerateSwapchainFormats(session,0,&count,nullptr);std::vector<int64_t> formats(count);xrEnumerateSwapchainFormats(session,count,&count,formats.data());
+  DXGI_FORMAT format=DXGI_FORMAT_UNKNOWN;for(auto preferred:{DXGI_FORMAT_B8G8R8A8_UNORM_SRGB,DXGI_FORMAT_B8G8R8A8_UNORM,DXGI_FORMAT_R8G8B8A8_UNORM_SRGB,DXGI_FORMAT_R8G8B8A8_UNORM})if(std::find(formats.begin(),formats.end(),int64_t(preferred))!=formats.end()){format=preferred;break;}
+  if(format==DXGI_FORMAT_UNKNOWN)return false;settingsRGBA=format==DXGI_FORMAT_R8G8B8A8_UNORM||format==DXGI_FORMAT_R8G8B8A8_UNORM_SRGB;
+  XrSwapchainCreateInfo info{XR_TYPE_SWAPCHAIN_CREATE_INFO};info.usageFlags=XR_SWAPCHAIN_USAGE_COLOR_ATTACHMENT_BIT|XR_SWAPCHAIN_USAGE_TRANSFER_DST_BIT;info.format=format;info.sampleCount=1;info.width=settingsmenu::Width;info.height=settingsmenu::Height;info.faceCount=info.arraySize=info.mipCount=1;
+  if(!Check(xrCreateSwapchain(session,&info,&settingsChain),"settings swapchain"))return false;
+  if(!Check(xrEnumerateSwapchainImages(settingsChain,0,&count,nullptr),"settings images count")||!count){xrDestroySwapchain(settingsChain);settingsChain={};return false;}settingsImages.resize(count,{XR_TYPE_SWAPCHAIN_IMAGE_D3D11_KHR});
+  if(!Check(xrEnumerateSwapchainImages(settingsChain,count,&count,(XrSwapchainImageBaseHeader*)settingsImages.data()),"settings images")){xrDestroySwapchain(settingsChain);settingsChain={};return false;}settingsUploaded.resize(count);Log("Anchored settings panel prepared %ux%u images=%u format=%u",settingsmenu::Width,settingsmenu::Height,count,format);}
+ if(settingsGeneration!=settingsRevision){settingsGeneration=settingsRevision;std::fill(settingsUploaded.begin(),settingsUploaded.end(),false);if(settingsRGBA)for(auto& pixel:settingsPixels)pixel=(pixel&0xff00ff00)|((pixel&0xff0000)>>16)|((pixel&0xff)<<16);}
+ uint32_t index{};XrSwapchainImageAcquireInfo acquire{XR_TYPE_SWAPCHAIN_IMAGE_ACQUIRE_INFO};if(!Check(xrAcquireSwapchainImage(settingsChain,&acquire,&index),"settings acquire"))return false;
+ XrSwapchainImageWaitInfo wait{XR_TYPE_SWAPCHAIN_IMAGE_WAIT_INFO};wait.timeout=100000000;
+ if(!Check(xrWaitSwapchainImage(settingsChain,&wait),"settings wait"))return false;
+ if(!settingsUploaded[index]){context->UpdateSubresource(settingsImages[index].texture,0,nullptr,settingsPixels.data(),settingsmenu::Width*4,0);settingsUploaded[index]=true;}
+ XrSwapchainImageReleaseInfo release{XR_TYPE_SWAPCHAIN_IMAGE_RELEASE_INFO};return Check(xrReleaseSwapchainImage(settingsChain,&release),"settings release");
+}
 static void Poll(){
     if(!instance)return;
     XrEventDataBuffer event{XR_TYPE_EVENT_DATA_BUFFER};
@@ -151,16 +177,17 @@ static bool Initialize(IDXGISwapChain* swap){
     focusHorizontal=std::clamp((int)GetPrivateProfileIntW(L"QuadViews",L"FocusHorizontalPercent",50,ini.c_str()),10,95);
     focusVertical=std::clamp((int)GetPrivateProfileIntW(L"QuadViews",L"FocusVerticalPercent",50,ini.c_str()),10,95);
     int peripheral=std::clamp((int)GetPrivateProfileIntW(L"QuadViews",L"PeripheralResolutionPercent",40,ini.c_str()),20,100);peripheralResolution=peripheral;
-    focusFeather=std::clamp((int)GetPrivateProfileIntW(L"QuadViews",L"FeatherPercent",12,ini.c_str()),1,40)*.01f;
+    focusFeather=std::clamp((int)GetPrivateProfileIntW(L"QuadViews",L"FeatherPercent",12,ini.c_str()),0,30)*.01f;
     quadDebug=GetPrivateProfileIntW(L"QuadViews",L"DebugBorder",0,ini.c_str())!=0;
     cameraSizes[0]=cameraSizes[1]={width.load(),height.load()};
     cameraSizes[2]=cameraSizes[3]=quadview::Peripheral(cameraSizes[0],peripheral);
     cameraSizes[4]=cameraSizes[5]=quadview::Inset(cameraSizes[0],focusHorizontal,focusVertical);
-    Log("Fixed quad views initial=%d outer=%ux%u focus=%ux%u section=%dx%d%% feather=%.2f; four native views composed locally to stereo; Ctrl+F12 compare, Ctrl+Shift+F12 border",(int)quadEnabled.load(),cameraSizes[2].width,cameraSizes[2].height,cameraSizes[4].width,cameraSizes[4].height,focusHorizontal,focusVertical,focusFeather);
+    Log("Fixed quad views initial=%d outer=%ux%u focus=%ux%u section=%dx%d%% feather=%.2f; four native views composed locally to stereo; Ctrl+F12 compare, Ctrl+Shift+F12 border",(int)quadEnabled.load(),cameraSizes[2].width,cameraSizes[2].height,cameraSizes[4].width,cameraSizes[4].height,focusHorizontal,focusVertical,focusFeather.load());
     XrReferenceSpaceCreateInfo spaceInfo{XR_TYPE_REFERENCE_SPACE_CREATE_INFO};spaceInfo.referenceSpaceType=XR_REFERENCE_SPACE_TYPE_LOCAL;spaceInfo.poseInReferenceSpace.orientation.w=1;
     if(!Check(xrCreateReferenceSpace(session,&spaceInfo,&space),"xrCreateReferenceSpace"))return false;
     spaceInfo.referenceSpaceType=XR_REFERENCE_SPACE_TYPE_VIEW;
     if(!Check(xrCreateReferenceSpace(session,&spaceInfo,&menuSpace),"xrCreateReferenceSpace(view)"))return false;
+    if(GetPrivateProfileIntW(L"MotionControls",L"Enabled",0,ini.c_str()))motioninput::Initialize(instance,session,space,menuSpace);
     Log("OpenXR native pair target=%ux%u per eye recommended=%ux%u scale=%.2f",width.load(),height.load(),view[0].recommendedImageRectWidth,view[0].recommendedImageRectHeight,scale);
     ready=true;return true;
 }
@@ -252,6 +279,23 @@ static bool CopyAim(bool captureFrame){
     if(copied&&captureFrame)SaveBMP(aimImages[index].texture,3,pending.id,true);
     XrSwapchainImageReleaseInfo release{XR_TYPE_SWAPCHAIN_IMAGE_RELEASE_INFO};return Check(xrReleaseSwapchainImage(aimChain,&release),"xrReleaseSwapchainImage(native aim)")&&copied;
 }
+static bool CopyLeftAim(bool captureFrame){
+    if(!bowArtwork){auto now=GetTickCount64();if(now<bowArtRetry)return false;bowArtRetry=now+1000;
+        if(!reticlecache::Load(device.Get(),modulePath.parent_path()/L"AvalonVR-bow-reticle.bin",bowArtwork,bowArtHeader))return false;
+        Log("Left spell reticle native bow artwork loaded=%ux%u format=%u",bowArtHeader.width,bowArtHeader.height,bowArtHeader.format);}
+    if(!uiBlit.Initialize(device.Get(),context.Get()))return false;
+    if(!leftAimChain){XrSwapchainCreateInfo info{XR_TYPE_SWAPCHAIN_CREATE_INFO};info.usageFlags=XR_SWAPCHAIN_USAGE_COLOR_ATTACHMENT_BIT|XR_SWAPCHAIN_USAGE_TRANSFER_DST_BIT;leftAimFormat=uiFormat?uiFormat:DXGI_FORMAT_R8G8B8A8_UNORM_SRGB;info.format=leftAimFormat;info.sampleCount=1;info.width=240;info.height=140;info.faceCount=info.arraySize=info.mipCount=1;
+        if(!Check(xrCreateSwapchain(session,&info,&leftAimChain),"left spell reticle chain"))return false;uint32_t count{};
+        if(!Check(xrEnumerateSwapchainImages(leftAimChain,0,&count,nullptr),"left spell reticle image count")||!count){xrDestroySwapchain(leftAimChain);leftAimChain={};return false;}
+        leftAimImages.resize(count,{XR_TYPE_SWAPCHAIN_IMAGE_D3D11_KHR});if(!Check(xrEnumerateSwapchainImages(leftAimChain,count,&count,(XrSwapchainImageBaseHeader*)leftAimImages.data()),"left spell reticle images")){xrDestroySwapchain(leftAimChain);leftAimChain={};return false;}leftAimFilled.assign(count,false);
+        Log("Left spell reticle native bow alpha layer ready images=%u",count);}
+    uint32_t index{};XrSwapchainImageAcquireInfo acquire{XR_TYPE_SWAPCHAIN_IMAGE_ACQUIRE_INFO};if(!Check(xrAcquireSwapchainImage(leftAimChain,&acquire,&index),"left spell reticle acquire"))return false;
+    XrSwapchainImageWaitInfo wait{XR_TYPE_SWAPCHAIN_IMAGE_WAIT_INFO};wait.timeout=100000000;if(!Check(xrWaitSwapchainImage(leftAimChain,&wait),"left spell reticle wait"))return false;
+    bool copied=true;if(!leftAimFilled[index]){float uv[]={bowArtHeader.x/bowArtHeader.width,1-(bowArtHeader.y+bowArtHeader.h)/bowArtHeader.height,bowArtHeader.w/bowArtHeader.width,bowArtHeader.h/bowArtHeader.height};
+        copied=uiBlit.Sprite(bowArtwork.Get(),leftAimImages[index].texture,leftAimFormat,uv);leftAimFilled[index]=copied;}
+    if(copied&&captureFrame)SaveBMP(leftAimImages[index].texture,4,pending.id,true);
+    XrSwapchainImageReleaseInfo release{XR_TYPE_SWAPCHAIN_IMAGE_RELEASE_INFO};return Check(xrReleaseSwapchainImage(leftAimChain,&release),"left spell reticle release")&&copied;
+}
 static bool CopyMenu(IDXGISwapChain* swap){
     ComPtr<ID3D11Texture2D> back;if(FAILED(swap->GetBuffer(0,IID_PPV_ARGS(&back))))return false;
     D3D11_TEXTURE2D_DESC desc{};back->GetDesc(&desc);
@@ -330,7 +374,7 @@ static HRESULT STDMETHODCALLTYPE Present(IDXGISwapChain* swap,UINT sync,UINT fla
                 if(copied&&capture.exchange(false)){SaveBMP(images[0][index[0]].texture,0,pending.id);SaveBMP(images[1][index[1]].texture,1,pending.id);captureUISnapshot=true;
                     if(pending.quad){
                         std::ofstream details(modulePath.parent_path()/(L"pair-"+std::to_wstring(pending.id)+L"-quad.txt"));
-                        details<<"frame="<<pending.id<<" predictedTime="<<pending.time<<" mode="<<pending.performanceMode<<" mipMatch="<<((pending.performanceMode>>9)&1)<<" sharedExposure="<<((pending.performanceMode>>10)&1)<<" fogMatch="<<((pending.performanceMode>>11)&1)<<" writeMask="<<renderedMask.load()<<" output="<<width<<"x"<<height<<" sourceFlip="<<flipY<<" feather="<<focusFeather<<"\n";
+                        details<<"frame="<<pending.id<<" predictedTime="<<pending.time<<" mode="<<pending.performanceMode<<" mipMatch="<<((pending.performanceMode>>9)&1)<<" sharedExposure="<<((pending.performanceMode>>10)&1)<<" fogMatch="<<((pending.performanceMode>>11)&1)<<" writeMask="<<renderedMask.load()<<" output="<<width<<"x"<<height<<" sourceFlip="<<flipY<<" feather="<<focusFeather.load()<<"\n";
                         for(int i=0;i<4;++i){SaveBMP(source[i],i+10,pending.id);D3D11_TEXTURE2D_DESC d{};source[i]->GetDesc(&d);auto& v=pending.views[i];
                             details<<"view="<<i<<" size="<<d.Width<<"x"<<d.Height<<" pose="<<v.pose.position.x<<","<<v.pose.position.y<<","<<v.pose.position.z<<","<<v.pose.orientation.x<<","<<v.pose.orientation.y<<","<<v.pose.orientation.z<<","<<v.pose.orientation.w<<" fov="<<v.fov.angleLeft<<","<<v.fov.angleRight<<","<<v.fov.angleUp<<","<<v.fov.angleDown<<"\n";}
                         for(auto& r:pending.focus)details<<"focusRect="<<r.left<<","<<r.top<<","<<r.right<<","<<r.bottom<<"\n";
@@ -346,6 +390,7 @@ static HRESULT STDMETHODCALLTYPE Present(IDXGISwapChain* swap,UINT sync,UINT fla
         bool menuCopied=showMenu&&pending.render&&CopyMenu(swap);
         bool uiCopied=copied&&uiPublished.load(std::memory_order_acquire)==pending.id&&uiSource&&CopyUI(captureUISnapshot);
         bool aimCopied=uiCopied&&aimPublished.load(std::memory_order_acquire)==pending.id&&aimSize>0&&CopyAim(captureUISnapshot);
+        bool leftCopied=copied&&!settingsmenu::Active()&&leftAimPublished.load(std::memory_order_acquire)==pending.id&&leftAimSize.width>0&&CopyLeftAim(captureUISnapshot);
         gpuTimings.Finish(context.Get(),(uint32_t)pending.id,copied&&!captureUISnapshot&&!batchFallback);
         XrCompositionLayerQuad quad{XR_TYPE_COMPOSITION_LAYER_QUAD};quad.space=menuSpace;quad.eyeVisibility=XR_EYE_VISIBILITY_BOTH;quad.pose.orientation.w=1;quad.pose.position.z=-1.5f;quad.size={1.8f,menuWidth?1.8f*menuHeight/menuWidth:1.f};quad.subImage.swapchain=menuChain;quad.subImage.imageRect.extent={(int32_t)menuWidth,(int32_t)menuHeight};
         if(!showMenu)mainMenuAnchorValid=false;
@@ -363,11 +408,20 @@ static HRESULT STDMETHODCALLTYPE Present(IDXGISwapChain* swap,UINT sync,UINT fla
         if(fixedMenuUI){uiQuad.space=space;uiQuad.pose=menuUIPose;}
         if(compositorFlip&&uiFlipY)uiQuad.next=&imageLayout;
         XrCompositionLayerQuad aimQuad{XR_TYPE_COMPOSITION_LAYER_QUAD};aimQuad.space=space;aimQuad.layerFlags=XR_COMPOSITION_LAYER_BLEND_TEXTURE_SOURCE_ALPHA_BIT;aimQuad.eyeVisibility=XR_EYE_VISIBILITY_BOTH;aimQuad.pose=aimPose;aimQuad.size={aimSize,aimSize};aimQuad.subImage.swapchain=aimChain;aimQuad.subImage.imageRect.extent={(int32_t)aimPixels,(int32_t)aimPixels};
-        const XrCompositionLayerBaseHeader* layers[]={menuCopied?(const XrCompositionLayerBaseHeader*)&quad:(const XrCompositionLayerBaseHeader*)&layer,(const XrCompositionLayerBaseHeader*)&uiQuad,(const XrCompositionLayerBaseHeader*)&aimQuad};
-        XrFrameEndInfo end{XR_TYPE_FRAME_END_INFO};end.displayTime=pending.time;end.environmentBlendMode=XR_ENVIRONMENT_BLEND_MODE_OPAQUE;end.layerCount=(copied||menuCopied)?(aimCopied?3:uiCopied?2:1):0;end.layers=end.layerCount?layers:nullptr;
+        XrCompositionLayerQuad leftQuad{XR_TYPE_COMPOSITION_LAYER_QUAD};leftQuad.space=space;leftQuad.layerFlags=XR_COMPOSITION_LAYER_BLEND_TEXTURE_SOURCE_ALPHA_BIT;leftQuad.eyeVisibility=XR_EYE_VISIBILITY_BOTH;leftQuad.pose=leftAimPose;leftQuad.size=leftAimSize;leftQuad.subImage.swapchain=leftAimChain;leftQuad.subImage.imageRect.extent={240,140};
+        bool settingsCopied=pending.render&&settingsmenu::Active()&&CopySettings();
+        XrCompositionLayerQuad settingsQuad{XR_TYPE_COMPOSITION_LAYER_QUAD};settingsQuad.space=space;settingsQuad.eyeVisibility=XR_EYE_VISIBILITY_BOTH;settingsQuad.size={1.5f,1.5f*settingsmenu::Height/settingsmenu::Width};settingsQuad.subImage.swapchain=settingsChain;settingsQuad.subImage.imageRect.extent={int32_t(settingsmenu::Width),int32_t(settingsmenu::Height)};
+        if(settingsCopied){auto generation=settingsmenu::Generation()+anchorGeneration.load()*2;
+            if(settingsPoseGeneration!=generation){auto a=pending.views[0].pose.position,b=pending.views[1].pose.position;auto q=pending.views[0].pose.orientation;auto yaw=Yaw({q.x,q.y,q.z,q.w});auto offset=Rotate(yaw,{0,0,-1.4f});settingsPose.position={(a.x+b.x)*.5f+offset.x,(a.y+b.y)*.5f+offset.y,(a.z+b.z)*.5f+offset.z};settingsPose.orientation={yaw.x,yaw.y,yaw.z,yaw.w};settingsPoseGeneration=generation;Log("Settings panel anchored generation=%llu",generation);}settingsQuad.pose=settingsPose;}
+        const XrCompositionLayerBaseHeader* layers[5]{};uint32_t layerCount{};
+        if(menuCopied)layers[layerCount++]=(const XrCompositionLayerBaseHeader*)&quad;else if(copied)layers[layerCount++]=(const XrCompositionLayerBaseHeader*)&layer;
+        if(uiCopied)layers[layerCount++]=(const XrCompositionLayerBaseHeader*)&uiQuad;if(aimCopied)layers[layerCount++]=(const XrCompositionLayerBaseHeader*)&aimQuad;
+        if(leftCopied)layers[layerCount++]=(const XrCompositionLayerBaseHeader*)&leftQuad;
+        if(settingsCopied)layers[layerCount++]=(const XrCompositionLayerBaseHeader*)&settingsQuad;
+        XrFrameEndInfo end{XR_TYPE_FRAME_END_INFO};end.displayTime=pending.time;end.environmentBlendMode=XR_ENVIRONMENT_BLEND_MODE_OPAQUE;end.layerCount=layerCount;end.layers=end.layerCount?layers:nullptr;
         Check(xrEndFrame(session,&end),"xrEndFrame");
         if(stopPending){xrEndSession(session);stopPending=false;}
-        uint64_t now=GetTickCount64();if(now-lastReport>5000){Log("Frame=%llu freshPairs=%llu renderedMask=%u shouldRender=%d submitted=%d menu=%d ui=%d state=%d aim=%d menuAnchored=%d",pending.id,pairs,renderedMask.load(),pending.render,copied,menuCopied,uiCopied,state,aimCopied,anchorMenus&&(menuCopied||fixedMenuUI));gpuTimings.Report();foveation::Report();bufferuploads::Report();lastReport=now;}
+        uint64_t now=GetTickCount64();if(now-lastReport>5000){Log("Frame=%llu freshPairs=%llu renderedMask=%u shouldRender=%d submitted=%d menu=%d ui=%d state=%d aim=%d menuAnchored=%d leftSpell=%d",pending.id,pairs,renderedMask.load(),pending.render,copied,menuCopied,uiCopied,state,aimCopied,anchorMenus&&(menuCopied||fixedMenuUI),leftCopied);gpuTimings.Report();foveation::Report();bufferuploads::Report();lastReport=now;}
         frameOpen.store(false,std::memory_order_release);SetEvent(frameDone);
     }
     return present(swap,ready?0:sync,flags);
@@ -388,7 +442,7 @@ bool Begin(Frame& frame){
     if(tuningQueued){focusHorizontal=queuedSettings.horizontal;focusVertical=queuedSettings.vertical;peripheralResolution=queuedSettings.peripheral;tuningQueued=false;
         cameraSizes[2]=cameraSizes[3]=quadview::Peripheral(cameraSizes[0],peripheralResolution);
         cameraSizes[4]=cameraSizes[5]=quadview::Inset(cameraSizes[0],focusHorizontal,focusVertical);
-        quadEnabled=true;tuneChangedAt=GetTickCount64();gpuTimings.ResetSamples();
+        if(tuningEnablesQuad)quadEnabled=true;tuningEnablesQuad=false;tuneChangedAt=GetTickCount64();gpuTimings.ResetSamples();
         Log("Quad tuning applied focus=%dx%d%% strength=%d%% peripheral=%d%% outer=%ux%u focusTarget=%ux%u",focusHorizontal,focusVertical,100-peripheralResolution,peripheralResolution,cameraSizes[2].width,cameraSizes[2].height,cameraSizes[4].width,cameraSizes[4].height);
     }
     ResetEvent(frameDone);Frame next{};next.id=frame.id;next.performanceMode=frame.performanceMode;next.quad=quadEnabled;next.viewCount=next.quad?4:2;
@@ -397,6 +451,7 @@ bool Begin(Frame& frame){
     if(!Check(xrWaitFrame(session,&wait,&fs),"xrWaitFrame")){SetEvent(frameDone);return false;}
     XrFrameBeginInfo begin{XR_TYPE_FRAME_BEGIN_INFO};if(!Check(xrBeginFrame(session,&begin),"xrBeginFrame")){SetEvent(frameDone);return false;}
     next.time=fs.predictedDisplayTime;next.render=fs.shouldRender;
+    motioninput::Sample(next.time,next.render&&state==XR_SESSION_STATE_FOCUSED);
     if(next.render){
         XrViewLocateInfo locate{XR_TYPE_VIEW_LOCATE_INFO};locate.viewConfigurationType=XR_VIEW_CONFIGURATION_TYPE_PRIMARY_STEREO;locate.displayTime=next.time;locate.space=space;
         XrViewState vs{XR_TYPE_VIEW_STATE};uint32_t count{};
@@ -425,6 +480,10 @@ void PublishAimUI(ID3D11Texture2D* full,uint64_t frameId,float pixelX,float pixe
     aimSize=std::isfinite(distance)&&distance>.15f&&distance<1000&&logicalWidth>0?distance*(1.8f/1.5f)*aimPixels/logicalWidth:0;aimPublished.store(frameId,std::memory_order_release);
 }
 void RequestCapture(){capture=true;}
+void PublishLeftSpellReticle(uint64_t frameId,Vec3 target,Quat orientation){
+    auto a=pending.views[0].pose.position,b=pending.views[1].pose.position;auto placement=leftreticle::Place(target,{(a.x+b.x)*.5f,(a.y+b.y)*.5f,(a.z+b.z)*.5f},orientation);
+    leftAimPose.position={placement.center.x,placement.center.y,placement.center.z};leftAimPose.orientation={orientation.x,orientation.y,orientation.z,orientation.w};leftAimSize={placement.size.width,placement.size.height};leftAimPublished.store(frameId,std::memory_order_release);
+}
 uint32_t Width(){return width;}uint32_t Height(){return height;}bool IsReady(){return ready;}
 uint32_t RenderWidth(unsigned camera){return camera<6?cameraSizes[camera].width:0;}
 uint32_t RenderHeight(unsigned camera){return camera<6?cameraSizes[camera].height:0;}
@@ -434,7 +493,7 @@ bool ToggleQuadDebug(){bool next=!quadDebug.load();quadDebug=next;Log("Quad focu
 quadview::Settings QuadSettings(){return tuningQueued?queuedSettings:quadview::Settings{focusHorizontal,focusVertical,peripheralResolution};}
 bool TuneQuad(quadview::Tune action){
     if(!ready)return false;auto old=QuadSettings(),next=quadview::Adjust(old,action);if(next==old)return false;
-    queuedSettings=next;tuningQueued=true;return true;
+    queuedSettings=next;tuningQueued=true;tuningEnablesQuad=true;return true;
 }
 void SaveQuadSettings(){
     if(!tuneChangedAt||GetTickCount64()-tuneChangedAt<750)return;
@@ -446,6 +505,16 @@ void SaveQuadSettings(){
 void QuadTargetsFailed(){quadEnabled=false;tuneChangedAt=0;Log("Quad target resize failed; ordinary stereo requested, tuning not saved");}
 bool BatchTransfers(){return batchTransfers.load(std::memory_order_relaxed);}
 bool ToggleBatchTransfers(){bool next=!BatchTransfers();batchTransfers.store(next,std::memory_order_relaxed);Log("Batched eye transfers requested=%d (Ctrl+F11)",next);return next;}
+bool MenuSetting(const char* section,const char* key,float& value,bool write){
+ if(!strcmp(section,"Performance")&&!strcmp(key,"BatchEyeTransfers")){if(write)batchTransfers=value!=0;else value=BatchTransfers();return true;}
+ if(strcmp(section,"QuadViews"))return false;
+ if(!strcmp(key,"Enabled")){if(write)quadEnabled=value!=0;else value=quadEnabled;return true;}
+ if(!strcmp(key,"DebugBorder")){if(write)quadDebug=value!=0;else value=quadDebug;return true;}
+ if(!strcmp(key,"FeatherPercent")){if(write)focusFeather=std::clamp(value,0.f,30.f)*.01f;else value=focusFeather.load()*100;return true;}
+ auto settings=QuadSettings();int* field{};
+ if(!strcmp(key,"FocusHorizontalPercent"))field=&settings.horizontal;if(!strcmp(key,"FocusVerticalPercent"))field=&settings.vertical;if(!strcmp(key,"PeripheralResolutionPercent"))field=&settings.peripheral;
+ if(!field)return false;if(!write){value=float(*field);return true;}*field=int(value);queuedSettings=quadview::Clamp(settings);tuningQueued=true;return true;
+}
 void SetMenuVisible(bool visible){menuVisible=visible;}
 void MarkRenderStart(uint32_t frameId){if(frameId==(uint32_t)pending.id)gpuTimings.Begin(device.Get(),context.Get(),frameId,pending.performanceMode,state==XR_SESSION_STATE_FOCUSED);}
 void MarkSceneEnd(uint32_t frameId){gpuTimings.SceneEnd(context.Get(),frameId);}

@@ -14,7 +14,7 @@ static void BeforeRender(void* info) {
     beforeRender(info);
 }
 static DWORD WINAPI Worker(void*) {
-    Log("AvalonVR Stage58 optional marked ground fog removal / Stage57 matched quad fog");
+    Log("AvalonVR Stage100 complete motion-input disable and independent keyboard settings");
     // GameAssembly exports exist before its VM is initialized. A visible Unity
     // player window is a later native startup milestone; never call VM APIs at DLL load.
     bool visible=false;

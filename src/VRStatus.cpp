@@ -1,10 +1,11 @@
 #include "VRStatus.h"
+#include "VRStatusState.h"
 #include "Il2Cpp.h"
 #include <cstdio>
 
 namespace {
 void* canvasGO{};void* text{};uintptr_t roots[12]{};int rootCount{};
-bool attempted{},available{},visible{};uint64_t expires{};char previousMessage[256]{};
+bool attempted{},available{},visible{};char previousMessage[256]{};vrstatus::StatusState state;
 void* Root(void* object){if(object&&rootCount<12)roots[rootCount++]=il::gchandle_new(object,false);return object;}
 bool Call(void* object,const char* name,void* value){
     auto method=object?il::Find(((il::Object*)object)->klass,name,1):nullptr;if(!method)return false;
@@ -51,21 +52,27 @@ bool Initialize(){
     if(alignField){int value{};il::field_static_get_value(alignField,&value);Call(text,"set_alignment",&value);}
     Call(canvasGO,"SetActive",&no);Log("VR preset status label prepared; input raycasts disabled");return true;
 }
-}
-void vrstatus::Show(const char* title,int inW,int inH,int outW,int outH,bool afterPost,bool restartLifetime){
-    if(!restartLifetime&&!visible)return;
+void Present(uint64_t now){
+    static uint64_t configAt{};if(now>=configAt){configAt=now+1000;state.showMessages=GetPrivateProfileIntW(L"UI",L"ShowModMessages",1,(modulePath.parent_path()/L"AvalonVR.ini").c_str())!=0;}
+    auto message=state.Selected(now);
+    if(!message){if(visible){bool no=false;if(Call(canvasGO,"SetActive",&no))visible=false;}return;}
     if(!attempted){attempted=true;available=Initialize();if(!available){bool no=false;Call(canvasGO,"SetActive",&no);Log("VR preset status label unavailable");}}
     if(!available)return;
-    char message[256];snprintf(message,sizeof(message),"%s\n%dx%d -> %dx%d | %s",title,inW,inH,outW,outH,afterPost?"After post":"Original post order");
-    if(strcmp(message,previousMessage)){
-        auto value=il::string_new(message);if(!Call(text,"set_text",value))return;
-        strcpy_s(previousMessage,message);Log("VR preset label mode=%s input=%dx%d output=%dx%d afterPost=%d",title,inW,inH,outW,outH,afterPost);
-    }
-    if(restartLifetime){bool yes=true;if(Call(canvasGO,"SetActive",&yes)){visible=true;expires=GetTickCount64()+6000;}}
-}
-void vrstatus::Tick(){if(visible&&GetTickCount64()>=expires){bool no=false;Call(canvasGO,"SetActive",&no);visible=false;}}
-void vrstatus::Message(const char* message){
-    if(!attempted){attempted=true;available=Initialize();}if(!available||!message)return;
     if(strcmp(message,previousMessage)){auto value=il::string_new(message);if(!Call(text,"set_text",value))return;strncpy_s(previousMessage,message,_TRUNCATE);}
-    bool yes=true;if(Call(canvasGO,"SetActive",&yes)){visible=true;expires=GetTickCount64()+6000;}
+    if(!visible){bool yes=true;if(Call(canvasGO,"SetActive",&yes))visible=true;}
+}
+}
+void vrstatus::Show(const char* title,int inW,int inH,int outW,int outH,bool afterPost,bool restartLifetime){
+    char message[256];snprintf(message,sizeof(message),"%s\n%dx%d -> %dx%d | %s",title,inW,inH,outW,outH,afterPost?"After post":"Original post order");
+    auto now=GetTickCount64();bool changed=state.timed!=message;
+    if(!state.SetTimed(message,now,restartLifetime))return;
+    if(changed)Log("VR preset label mode=%s input=%dx%d output=%dx%d afterPost=%d",title,inW,inH,outW,outH,afterPost);
+    Present(now);
+}
+void vrstatus::Tick(){Present(GetTickCount64());}
+void vrstatus::SetMessagesVisible(bool visible){state.showMessages=visible;Present(GetTickCount64());}
+void vrstatus::Message(const char* message){auto now=GetTickCount64();if(state.SetTimed(message,now))Present(now);}
+void vrstatus::Guard(bool active,bool parry,unsigned hand){
+    auto next=active?(parry?GuardStatus::Parry:GuardStatus::Block):GuardStatus::None;
+    if(state.guard==next&&state.guardHand==hand)return;state.guard=next;state.guardHand=hand;Present(GetTickCount64());
 }

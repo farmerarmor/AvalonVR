@@ -1,542 +1,770 @@
 [
   {
     "Path": ".gitignore",
-    "SHA256": "89B5D5B768D698CA7144C2973035DD3DA8D63953EED9CEDBDA6A8E6B426B2D6B"
+    "SHA256": "d26fce2364f6c7763ba1db6499b1e699d04c3c3eae671781f7a6ff6823a28d9c"
   },
   {
     "Path": "CHANGELOG.md",
-    "SHA256": "A266F1DCFB2E2C274CBDBA969FFDD5FF2351B38FE7675B46ADA1C37DED43F74B"
+    "SHA256": "2370859b7169b7c6762db7f21a565c6789f3d8cf575f1fadc97dda283ce4fe2d"
   },
   {
     "Path": "CMakeLists.txt",
-    "SHA256": "384981F34CC85148071D441CBFB768C0D093771214A398D0C18755454E74B654"
+    "SHA256": "b2b7baf08b8e7ca66939347f11ff0fab9ea79da43f06e98469b26f9b8bc07fdd"
   },
   {
     "Path": "LICENSE",
-    "SHA256": "78077CD612467C7A34D9286D87E3CC139671FB262F112CFC2B2E618C02A6A484"
+    "SHA256": "d96bfa511ae4b614c477f12478bf52d7da029bb27ea323ef0afe635591cb2288"
   },
   {
-    "Path": "README.md",
-    "SHA256": "0F5A318B1D577598178F27B7442EB21AEEEA2B3D3ABB9F23FD180F6491BC6502"
-  },
-  {
-    "Path": "THIRD_PARTY_NOTICES.md",
-    "SHA256": "0D4B7104F211A7FD34D75518E30617C49F82D07D0FB28220AC29FE8763C6C2A3"
+    "Path": "package/AvalonVR-bow-reticle.bin",
+    "SHA256": "87da6a285b1cd016c417be9351dd828b61250ecf5f9f6c446e341b920f8c661e"
   },
   {
     "Path": "package/AvalonVR.ini",
-    "SHA256": "AB0FE3C8E5E5AC075E1AE484D2633844DD4BC7E8A06E0F81A9C0B5E183CC6358"
+    "SHA256": "c2b54bd5cd17deb603e9e024b52f304fd41100994f6f725264ea354610d31fb5"
   },
   {
     "Path": "package/Launch-AvalonVR.cmd",
-    "SHA256": "E64D11B2E3A17F76C91113ED5478F780C8A83B6950A369BB6A63ECAD58348566"
+    "SHA256": "4994b4ecc4d751581b32f0b5d2ad34028527cc143fb01d57f3b6ef5e3d0c41c0"
   },
   {
     "Path": "package/Launch-AvalonVR.ps1",
-    "SHA256": "2DAE08EA561EFB039B7838C4C4263F3FBB76579157C1E6CF730B60D60AF62F3E"
+    "SHA256": "01139a82184610af863d9d696f0ee4c1a33f6f5090f4110e8ab1349143ecb03a"
   },
   {
     "Path": "package/README.md",
-    "SHA256": "0F5A318B1D577598178F27B7442EB21AEEEA2B3D3ABB9F23FD180F6491BC6502"
+    "SHA256": "972e1513f0360c1ff7dab2cd4dd0178b1ff3b704a5497bd3e301ac3a9caa0f31"
+  },
+  {
+    "Path": "README.md",
+    "SHA256": "972e1513f0360c1ff7dab2cd4dd0178b1ff3b704a5497bd3e301ac3a9caa0f31"
   },
   {
     "Path": "scripts/Build.ps1",
-    "SHA256": "172C63F193C3D29967D3D767D62C2469F0C8758F55EC8EE97161348AF306006E"
+    "SHA256": "03cc800bcafe7eb7e876762df456e134bffbdd3def181591a19fac0a01b52243"
   },
   {
     "Path": "scripts/Launch-AvalonVR.ps1",
-    "SHA256": "D229353DF77F5D87464F2976842F15E4E33880B802C436FC1C1DC3FD3369C1DD"
+    "SHA256": "a1c784dfe76ecc4d07ca9175ec336dd6bd40c7d549739d97f75205afe8df97be"
   },
   {
     "Path": "src/Bootstrap.cpp",
-    "SHA256": "6C18BE53A1419BB128945D2AA09197B9B4F5326869F4FDAE3BDCB6DDC5D63D78"
+    "SHA256": "1dc82cf38a35b5b044202735f851bcd61a8a7d93ee44cd164cb3dbbb87639a6d"
   },
   {
     "Path": "src/BufferUploads.cpp",
-    "SHA256": "676C4E15F18DB102075220BBD4A34B32C71CECEA21952F4BA8D30F82712818C7"
+    "SHA256": "676c4e15f18db102075220bbd4a34b32c71cecea21952f4ba8d30f82712818c7"
   },
   {
     "Path": "src/BufferUploads.h",
-    "SHA256": "A9B26EB8585DAB693C204F42DD337B10B261FD83511C1191C1AEF1454D960F90"
+    "SHA256": "a9b26eb8585dab693c204f42dd337b10b261fd83511c1191c1aef1454d960f90"
   },
   {
     "Path": "src/BuildGuard.h",
-    "SHA256": "FFA42251A8B785563E2AC545B83266FA5CFA861085C3911C158BB3D969EE7CEE"
+    "SHA256": "935abb87f88f4eba5739ba32b863b784b98e4591d0e40cf4fdc346efbd1975f4"
   },
   {
     "Path": "src/CharacterLifecycle.cpp",
-    "SHA256": "DB5528DCDD4BA8AD8FD349CFDB899B30151CD69E088EEE5B1F1BD53BB1EDC132"
+    "SHA256": "db5528dcdd4ba8ad8fd349cfdb899b30151cd69e088eee5b1f1bd53bb1edc132"
   },
   {
     "Path": "src/CharacterLifecycle.h",
-    "SHA256": "37D3AA181DFCCF2E6FC0303346AC624510248AEB4E4D81518CFB821FAB888F31"
+    "SHA256": "37d3aa181dfccf2e6fc0303346ac624510248aeb4e4d81518cfb821fab888f31"
   },
   {
     "Path": "src/CharacterLifecyclePolicy.h",
-    "SHA256": "41CB9F287D4D0CABA8DDBE77FA75205E1D51D8EDCD875966175A60D26DF19542"
+    "SHA256": "41cb9f287d4d0caba8ddbe77fa75205e1d51d8edcd875966175a60d26df19542"
   },
   {
     "Path": "src/CharacterPoolDiagnostics.cpp",
-    "SHA256": "EF8908C748BFEFD9F172F0571CB34E15D6BFB881B2A7233DD0A58170387643CE"
+    "SHA256": "ef8908c748bfefd9f172f0571cb34e15d6bfb881b2a7233dd0a58170387643ce"
   },
   {
     "Path": "src/CharacterPoolDiagnostics.h",
-    "SHA256": "591EF89EFCA4A0170E72ED5DB1234367E0C56277CA67465BE24DB98DD9319293"
+    "SHA256": "591ef89efca4a0170e72ed5db1234367e0c56277ca67465be24db98dd9319293"
   },
   {
     "Path": "src/CharacterPoolPolicy.h",
-    "SHA256": "C08AD3D73529DE597CDE614C9AEA4B1AD39F15C4A13085BA9B8728EC55F9ED55"
+    "SHA256": "c08ad3d73529de597cde614c9aea4b1ad39f15c4a13085ba9b8728ec55f9ed55"
   },
   {
     "Path": "src/DLSSDiagnostics.cpp",
-    "SHA256": "40399FFA88E0A8B75154455FA40783DBC4A55E8B72FA662CF3AEA38EB8E1BFE3"
+    "SHA256": "40399ffa88e0a8b75154455fa40783dbc4a55e8b72fa662cf3aea38eb8e1bfe3"
   },
   {
     "Path": "src/DLSSDiagnostics.h",
-    "SHA256": "4C6B78DBF8C3328E4FFF648BBEB023AE6F180D7DAC0CCE34145B1E2E071A2C16"
+    "SHA256": "4c6b78dbf8c3328e4fff648bbeb023ae6f180d7dac0cce34145b1e2e071a2c16"
   },
   {
     "Path": "src/FlipBlit.h",
-    "SHA256": "8D06B2C52165A374943E4C8EA5DE962282787D5CDA0C14ACF2D7DB921A02A474"
+    "SHA256": "8d06b2c52165a374943e4c8ea5de962282787d5cda0c14acf2d7db921a02a474"
   },
   {
     "Path": "src/Foveation.cpp",
-    "SHA256": "C85453BA926F9CCCF39410220A31DB57804812AA5BD94B7A3363208058A6F86A"
+    "SHA256": "c85453ba926f9cccf39410220a31db57804812aa5bd94b7a3363208058a6f86a"
   },
   {
     "Path": "src/Foveation.h",
-    "SHA256": "9DBE69A0166BC22151BAF3F100305E6726AF9C3ABB05A66AF33B54FDB68CB3D3"
+    "SHA256": "9dbe69a0166bc22151baf3f100305e6726af9c3abb05a66af33b54fdb68cb3d3"
   },
   {
     "Path": "src/FoveationMask.h",
-    "SHA256": "0794B2D2E575D77EB704096F517BB67F0E805F743BE97853568A0EEC582ABB2C"
+    "SHA256": "0794b2d2e575d77eb704096f517bb67f0e805f743be97853568a0eec582abb2c"
   },
   {
     "Path": "src/GameLoading.cpp",
-    "SHA256": "FFDE87CD182E48A3A4D34062D2D3C71057D89BC7C950CDEB72E443D4D9E2D7EE"
+    "SHA256": "c4fd54864192a7e5642944c8a9d0127fc861bdb547f52d36950be44afcd948c0"
   },
   {
     "Path": "src/GameLoading.h",
-    "SHA256": "8DD93E592E5A8322BE89D5479280099667ADF16F0650919A8AC90BFA58B263D1"
+    "SHA256": "8dd93e592e5a8322be89d5479280099667adf16f0650919a8ac90bfa58b263d1"
   },
   {
     "Path": "src/GpuTimings.h",
-    "SHA256": "E78178C4CABEAE9C7294BD1A87EB3EAB962976083BD50C263DE08D61E40B9D03"
+    "SHA256": "e78178c4cabeae9c7294bd1a87eb3eab962976083bd50c263de08d61e40b9d03"
   },
   {
     "Path": "src/HunterRepeat.h",
-    "SHA256": "E0646EBFFB2C2EEDCADEE30B562EE2C306D8F1812A2DEBC6255A0058B42C0D5D"
+    "SHA256": "e0646ebffb2c2eedcadee30b562ee2c306d8f1812a2debc6255a0058b42c0d5d"
   },
   {
     "Path": "src/HunterSelection.h",
-    "SHA256": "A15F5E3B7F9E86A4795133791B58DD453603C0A06F2BFEA3D861366E768AAAFB"
+    "SHA256": "a15f5e3b7f9e86a4795133791b58dd453603c0a06f2bfea3d861366e768aaafb"
   },
   {
     "Path": "src/Il2Cpp.h",
-    "SHA256": "115AE1EBC2D9DA663027A38DEFDB91EF076D23694305D4DF58C59A14DB6A7477"
+    "SHA256": "115ae1ebc2d9da663027a38defdb91ef076d23694305d4df58c59a14db6a7477"
   },
   {
     "Path": "src/KandraPoolBootstrap.cpp",
-    "SHA256": "777AC81E29F329280A220AACCB362E5DAC8A7E9EEFE18BBE20E93C44EAA22507"
+    "SHA256": "6326f369920531a2244c84afca7c295b1e5a29a5c346ad9326797989eb594237"
   },
   {
     "Path": "src/KeyEdges.h",
-    "SHA256": "355305C9A7A3CD0B19B5D3B222BAD8EA22082D4E06CBFC427EF72286575CC33A"
+    "SHA256": "355305c9a7a3cd0b19b5d3b222bad8ea22082d4e06cbfc427ef72286575cc33a"
   },
   {
     "Path": "src/Launcher.cpp",
-    "SHA256": "88560FA41E2A1C6BFBA7E00CF5A6DBB5795DDE750D50038D7C5191B81F03C4CA"
+    "SHA256": "88560fa41e2a1c6bfba7e00cf5a6dbb5795dde750d50038d7c5191b81f03c4ca"
+  },
+  {
+    "Path": "src/LeftReticleMath.h",
+    "SHA256": "d61e658e9d8e16b4adeb53307f409a4f015e6f687ad5b6ab9cfd73d2fc1ad11f"
+  },
+  {
+    "Path": "src/LightingDiagnostics.cpp",
+    "SHA256": "3757dc25b57590608adf924c7891454f7fa16042c72caca85e94b5f6573282a0"
+  },
+  {
+    "Path": "src/LightingDiagnostics.h",
+    "SHA256": "30845005c7689e8e0b32e222be279f4f2af92f282546c6e191f08ce319c5b20e"
   },
   {
     "Path": "src/LoadingGatePolicy.h",
-    "SHA256": "AD6105E4ACAC32041C18B8A32EE4E254C0A8059C4FD71FB4FA25E2F8FE956B9E"
+    "SHA256": "ad6105e4acac32041c18b8a32ee4e254c0a8059c4fd71fb4fa25e2f8fe956b9e"
   },
   {
     "Path": "src/Log.h",
-    "SHA256": "3C1AA44D3174FC713AD5C4D4E1EB6FF650774CF384F7F382B55EE369780424DE"
+    "SHA256": "3c1aa44d3174fc713ad5c4d4e1eb6ff650774cf384f7f382b55ee369780424de"
   },
   {
     "Path": "src/MarkedEffectRemoval.h",
-    "SHA256": "CD7B0570B498908A8B3FB105751ADABAB6D08229154E830DAA4A026E6A8F49D6"
+    "SHA256": "cd7b0570b498908a8b3fb105751adabab6d08229154e830daa4a026e6a8f49d6"
   },
   {
     "Path": "src/MarkedGroundFogRemoval.h",
-    "SHA256": "83BBD054B7CE2702CF0071046E809B983917A1ED51608740F241EC82594A7A32"
+    "SHA256": "83bbd054b7ce2702cf0071046e809b983917a1ed51608740f241ec82594a7a32"
+  },
+  {
+    "Path": "src/ModalScreen.h",
+    "SHA256": "5d153dcf0e4f965510ff0ee3ce3a4baa9660f2a0597e5f85d8f887b73ed146de"
+  },
+  {
+    "Path": "src/MotionAim.cpp",
+    "SHA256": "8d24ea0a688f91c896e71cd811a75195dd7a799df53440ce4cbc4611ec93aa52"
+  },
+  {
+    "Path": "src/MotionAim.h",
+    "SHA256": "fb20b2f7c97c5a85eee693e8d19cdab91cbeca2f6ad84397a6df467861690c4e"
+  },
+  {
+    "Path": "src/MotionBowAim.h",
+    "SHA256": "510ba979a2f632b3e2160f1bf4a9f71478672aa537ed13cf0c96ffc8bf2aee2a"
+  },
+  {
+    "Path": "src/MotionButtons.h",
+    "SHA256": "c46997b769ae3994f1bbfbee97b599475aa9f3def5246684a9bc727dfb9f323e"
+  },
+  {
+    "Path": "src/MotionCalibration.h",
+    "SHA256": "43b92865c451b5b52e8ac5135742ee65954325c6a7c18a8280cdef8af335c9ea"
+  },
+  {
+    "Path": "src/MotionCombat.cpp",
+    "SHA256": "c2f01865b6bf70171a0cdc8adcbe34a1115ead7c4c8dc2fcf33b4f722baf64df"
+  },
+  {
+    "Path": "src/MotionCombat.h",
+    "SHA256": "5c24d994ede07c380b04cfa4fc36874ecf73e06866f4b07156d093721f844aa0"
+  },
+  {
+    "Path": "src/MotionCombatMath.h",
+    "SHA256": "9b5b0a008d775d1f2ea9ec72c0742dabe2fb26ab80d02fd1bb276d01ba4de719"
+  },
+  {
+    "Path": "src/MotionControls.cpp",
+    "SHA256": "e21135e57ab4694dbdf265f1b51bc4000e59d9ea75bf0401a3afba95b274c4e5"
+  },
+  {
+    "Path": "src/MotionControls.h",
+    "SHA256": "fef306b49b6ad04b431eeab2f066398d986d2ec3dc128ccede14fe1b3fad00ea"
+  },
+  {
+    "Path": "src/MotionGamepad.cpp",
+    "SHA256": "99f7ee8e2c07a580388e101cd5b2919ea99db7c6693505be4630c567989e7941"
+  },
+  {
+    "Path": "src/MotionGamepad.h",
+    "SHA256": "9450fe97fdbc5b3c27009b3a08e9aad01d496f44d1e928ca0a5d4634382feec9"
+  },
+  {
+    "Path": "src/MotionGameplay.cpp",
+    "SHA256": "d96013bde6700cde2e06042052d131b0cd2f44e1b3dc65ad6bb5b8751a0e552a"
+  },
+  {
+    "Path": "src/MotionGameplay.h",
+    "SHA256": "8689268f134551dd2afc1faf435f600cf7a362a8224bd8ab10e53b91ea32abaa"
+  },
+  {
+    "Path": "src/MotionGrip.cpp",
+    "SHA256": "8ef21dacb2ba0fda9d951f6b66b697be74f34004f6d8d31d5d0c8cfdf1221129"
+  },
+  {
+    "Path": "src/MotionGrip.h",
+    "SHA256": "163b8d1b17a094a485edf2370be46bab81754d27898c47bdfb96e7e29e407eab"
+  },
+  {
+    "Path": "src/MotionGripMath.h",
+    "SHA256": "917ede9462bc0ac74b038b19366cfd77232472e3ecbd6c932ea85a22d8f97518"
+  },
+  {
+    "Path": "src/MotionGuard.cpp",
+    "SHA256": "aee9d55de505604c6d457c46791f98dd89c597ddd27854d5f357361460dc28fa"
+  },
+  {
+    "Path": "src/MotionGuard.h",
+    "SHA256": "48e20716db1b3a4e513ff1594387e8a69120a4ddd92d419d42a3debd0e7dc93e"
+  },
+  {
+    "Path": "src/MotionGuardMath.h",
+    "SHA256": "28f25d70aa93431a3db350a17e425ba60714523ce17b0379f39555278d55a4f8"
+  },
+  {
+    "Path": "src/MotionInput.cpp",
+    "SHA256": "c47a1dc29382f545a23c29410926657406976024f107bed56e2c9ded55b8b4b1"
+  },
+  {
+    "Path": "src/MotionInput.h",
+    "SHA256": "957a5f447b7954f61cbb5b0b82befeec2384817d9ab37b92519a34e8fc5efede"
+  },
+  {
+    "Path": "src/MotionInputPolicy.h",
+    "SHA256": "d2adfb3fb34bcd9cdcc790bb31648f0d83c0e5db060d8c44dd423cee110ae48a"
+  },
+  {
+    "Path": "src/MotionMath.h",
+    "SHA256": "7892a3172a48614842ce9ae6656cacc240bd5432d1dbd8edf2e44f910f7e9380"
+  },
+  {
+    "Path": "src/MotionMelee.cpp",
+    "SHA256": "3dc785d983da25d58f74c5301e38c7b89503f0133d7df640269a6562b9d610af"
+  },
+  {
+    "Path": "src/MotionMelee.h",
+    "SHA256": "ceb4cadab64b3896e866cc362caaf55592ca5b2798e05905187f5c92bc38f447"
+  },
+  {
+    "Path": "src/MotionMeleeMath.h",
+    "SHA256": "a1e06b99f02757b76f8bc38b0d8656627cc208d2aec165407331196078037639"
+  },
+  {
+    "Path": "src/MotionPowerMath.h",
+    "SHA256": "6574c623d994242cd515d693234c9481cd4f22f01177f537c389953da8d028dc"
+  },
+  {
+    "Path": "src/MotionShotData.h",
+    "SHA256": "eeab03ad8231d4b47f2218d49a29955c6cbaf96a4ea33cf7fe7bbd3c7bbce5ec"
+  },
+  {
+    "Path": "src/MotionThrow.cpp",
+    "SHA256": "9b45138682802980b99f7e51d77db166120d0db392c58b795ef70ff7cc1677fe"
+  },
+  {
+    "Path": "src/MotionThrow.h",
+    "SHA256": "146676ea611b4de3fd8947d632ea94ecfdd7a508982c625adcecf32464108c0b"
+  },
+  {
+    "Path": "src/MotionThrowData.h",
+    "SHA256": "e478b66184eb143a9e191fa0ea94170cbcae2beae58c52b05f82376deb5a757c"
   },
   {
     "Path": "src/NativeAimUI.cpp",
-    "SHA256": "50CA9D17918E85A024C348F5AA605DCCB78642BB31AE3E73FB2322DC03CE65D4"
+    "SHA256": "c51691cb10a0bcc5b869f1384f6d1d04ceb450ddd3451387342ca080e7d1d2ff"
   },
   {
     "Path": "src/NativeAimUI.h",
-    "SHA256": "1AB5BC5CA6052AC0D0287C104E04B80618EAB157D245B75D60A8D055581213B7"
+    "SHA256": "2c9af97cbb58c0797199dfcf55339777d53ce5a632d3d170eb1d032e4b83468d"
   },
   {
     "Path": "src/NativeDLSS.cpp",
-    "SHA256": "E4F430D3BEA202BFF5C8803680E59D85F959FDE075B1EB1C65124C60B1F75DE0"
+    "SHA256": "e4f430d3bea202bff5c8803680e59d85f959fde075b1eb1c65124c60b1f75de0"
   },
   {
     "Path": "src/NativeDLSS.h",
-    "SHA256": "A6881642F16AC3918E4865E615283ABADEED349297BEF6AD64394042015D739D"
+    "SHA256": "a6881642f16ac3918e4865e615283abadeed349297bef6ad64394042015d739d"
   },
   {
     "Path": "src/NativeVrsPass.cpp",
-    "SHA256": "0ABF220585C70B5B3FE5C6A29EF88E164D36595210CA94AA49AF4C01F8018502"
+    "SHA256": "0abf220585c70b5b3fe5c6a29ef88e164d36595210ca94aa49af4c01f8018502"
   },
   {
     "Path": "src/NativeVrsPass.h",
-    "SHA256": "061D9441177AD9FEF020404A3112DAFB384A682BC0E19AA21BBDDEFF9C3A8A12"
+    "SHA256": "061d9441177ad9fef020404a3112dafb384a682bc0e19aa21bbddeff9c3a8a12"
   },
   {
     "Path": "src/OpenXRBridge.cpp",
-    "SHA256": "685E9CF8EE0595637D5F40E0D291A309DF049919647376D8229094434AB56729"
+    "SHA256": "58fa80a94535443c84e2c6c2206f4622c9ad7dd19740fd3305a061b0dc3fdd04"
   },
   {
     "Path": "src/OpenXRBridge.h",
-    "SHA256": "ED2441B55B004CDD3E9A3B41F846EFC105D2D31717A1000EBCBACA345AE0B02A"
+    "SHA256": "6f0c3faf16d39026fd2727232bc776719ad1a696b6eb5786332d68beea89d93d"
   },
   {
     "Path": "src/PerformanceModes.h",
-    "SHA256": "C6F342DDAB345B6BAE0CC741422AD9934858679200A8F4D34D8A25DCCB08605E"
+    "SHA256": "c6f342ddab345b6bae0cc741422ad9934858679200a8f4d34d8a25dccb08605e"
   },
   {
     "Path": "src/PresentProbe.h",
-    "SHA256": "AE5EB14C607CAD7A0DB86DE32E1303313EC99BB1B29ECC90EA6FA4E0656A1CF9"
+    "SHA256": "ae5eb14c607cad7a0db86de32e1303313ec99bb1b29ecc90ea6fa4e0656a1cf9"
   },
   {
     "Path": "src/QuadExposure.cpp",
-    "SHA256": "BA30F2B78D06AE8902D84B5154002A03B01A370CFDA6F9CF7BAAEAB505F48AB5"
+    "SHA256": "c8abb50320b457f24b07faa3e3fb479865afd5cf2d5624cd0076d16862b75af4"
   },
   {
     "Path": "src/QuadExposure.h",
-    "SHA256": "1D4DE0535DD8BD84F189B38D9F485C71CFC001235BD7603AA1416C0391EB9BF6"
+    "SHA256": "1d4de0535dd8bd84f189b38d9f485c71cfc001235bd7603aa1416c0391eb9bf6"
   },
   {
     "Path": "src/QuadFog.cpp",
-    "SHA256": "C2DB5A40FD020CA0D06B829A44A13074090270DAD0B33BFDDA437CC1F1EB2727"
+    "SHA256": "d7b450b39ebeb79a298846cdc8d44a8d0d721c6753629e2c02821a8432a76cfe"
   },
   {
     "Path": "src/QuadFog.h",
-    "SHA256": "2E7BE1607EAFD2D299A25D4AEA6B2466DB8249340F09445BED9B5A2FEB570EFB"
+    "SHA256": "2e7be1607eafd2d299a25d4aea6b2466db8249340f09445bed9b5a2feb570efb"
   },
   {
     "Path": "src/QuadFogMath.h",
-    "SHA256": "4886AD635E95C63BA2DB58996B6FAFBE400818FF1DA6D41FC6031B7A8B1E78BD"
+    "SHA256": "4886ad635e95c63ba2db58996b6fafbe400818ff1da6d41fc6031b7a8b1e78bd"
   },
   {
     "Path": "src/QuadLOD.h",
-    "SHA256": "37BB056A1508190312D6C433F76D069B45F08B79B78021BB261DB183490CBC00"
+    "SHA256": "37bb056a1508190312d6c433f76d069b45f08b79b78021bb261db183490cbc00"
   },
   {
     "Path": "src/QuadSampling.h",
-    "SHA256": "940F1FD1DFE628E9C8FA217BC39D9BFD3F0CBBB48CB675036D45AC22A8AC93BF"
+    "SHA256": "940f1fd1dfe628e9c8fa217bc39d9bfd3f0cbbb48cb675036d45ac22a8ac93bf"
   },
   {
     "Path": "src/QuadViewBlit.h",
-    "SHA256": "40643A84DED09D7055A9AF54ED089F09BB3EDDB6BAC1012171D8C2AC35F48A97"
+    "SHA256": "40643a84ded09d7055a9af54ed089f09bb3eddb6bac1012171d8c2ac35f48a97"
   },
   {
     "Path": "src/QuadViewControls.h",
-    "SHA256": "76724683C0C75A1AED3D9966571CEB1C1CD185A87A3AC973886EAE392601A1D6"
+    "SHA256": "76724683c0c75a1aed3d9966571ceb1c1cd185a87a3ac973886eae392601a1d6"
   },
   {
     "Path": "src/QuadViewMath.h",
-    "SHA256": "6E9494D22F5456FB5B35FFE2A3F5486C8BC14D5F276B566442678643BAF1A718"
+    "SHA256": "6e9494d22f5456fb5b35ffe2a3f5486c8bc14d5f276b566442678643baf1a718"
   },
   {
     "Path": "src/RadialShadowMath.h",
-    "SHA256": "172D074932980DC539A8FF151DB5BF75D66654B41FE5D89D4C4CF5626C0F1322"
+    "SHA256": "172d074932980dc539a8ff151db5bf75d66654b41fe5d89d4c4cf5626c0f1322"
+  },
+  {
+    "Path": "src/ReticleTextureCache.h",
+    "SHA256": "76148ab6b42c0ddbebbbd88fcb71b22a26bc857e0ba22f94f0c9dfa251dee5c7"
+  },
+  {
+    "Path": "src/SettingsCatalog.h",
+    "SHA256": "9afddcbcf0dd134b03543eb4e72fca0d8129d8801f4858d48559f3770ac8fd73"
+  },
+  {
+    "Path": "src/SettingsMenu.cpp",
+    "SHA256": "749415221b5a8c6e0003c9020205fa49ea8a75303fd25c6a0c3a302c5df30fc2"
+  },
+  {
+    "Path": "src/SettingsMenu.h",
+    "SHA256": "8ebdaf4909dda59134db20fdcab7e32780287e26cb6b2ca331f3f9ec74a6f4ef"
+  },
+  {
+    "Path": "src/SettingsMenuModel.h",
+    "SHA256": "dbfab095d9b11b9117cd009d149559cce701fdb8098d9e472d4a83f9b86c1720"
   },
   {
     "Path": "src/ShaderHunter.cpp",
-    "SHA256": "4348ABB4BEF06CD4328ABD907C3FF9710BE9BACF078AF32884265EE9A1549779"
+    "SHA256": "4348abb4bef06cd4328abd907c3ff9710be9bacf078af32884265ee9a1549779"
   },
   {
     "Path": "src/ShaderHunter.h",
-    "SHA256": "AC8ED7A5858258D16AA77CAA0C6108C43EE9695E7F31239ADE8665BB4793627D"
+    "SHA256": "ac8ed7a5858258d16aa77caa0c6108c43ee9695e7f31239ade8665bb4793627d"
   },
   {
     "Path": "src/ShadowCulling.cpp",
-    "SHA256": "7143F04ECB15D74B844E5EF23B0362D683E8DC9C2F41CC0197847E4DEEDE1F49"
+    "SHA256": "7143f04ecb15d74b844e5ef23b0362d683e8dc9c2f41cc0197847e4deede1f49"
   },
   {
     "Path": "src/ShadowCulling.h",
-    "SHA256": "4A070843C2F9C8900435F063FCCEECE4632B2D5B0EA5D23B98D9EE75BBAAD325"
+    "SHA256": "4a070843c2f9c8900435f063fcceece4632b2d5b0ea5d23b98d9ee75bbaad325"
   },
   {
     "Path": "src/ShadowCullingData.h",
-    "SHA256": "B454CC7029E2916A8D350A50B00F160A5077A8996C640A7233EB1A6FC05EAD67"
+    "SHA256": "b454cc7029e2916a8d350a50b00f160a5077a8996c640a7233eb1a6fc05ead67"
   },
   {
     "Path": "src/ShadowResolution.cpp",
-    "SHA256": "04F09B519AC2079524997DC8A730D87EC412463970C8B27CE89CBC51724FCFB4"
+    "SHA256": "04f09b519ac2079524997dc8a730d87ec412463970c8b27ce89cbc51724fcfb4"
   },
   {
     "Path": "src/ShadowResolution.h",
-    "SHA256": "4887C18B2C924CED753E7E83B9E1AFA920C9A5E50D334C5962DF953A2D356EBB"
+    "SHA256": "4887c18b2c924ced753e7e83b9e1afa920c9a5e50d334c5962df953a2d356ebb"
   },
   {
     "Path": "src/StagingUpload.h",
-    "SHA256": "CFD096E76DFC7C194B0680D65321403BADA04B809FC5DD7DD64A6E94CD26E848"
+    "SHA256": "cfd096e76dfc7c194b0680d65321403bada04b809fc5dd7dd64a6e94cd26e848"
   },
   {
     "Path": "src/StereoCamera.cpp",
-    "SHA256": "45DD111A56DD8386CC0E1391E68BB3A310A29D468A025561323924861A2B477A"
+    "SHA256": "62960a649432ee0d7b9247923f73cfd1a1a083b8b44c7d6dcc7f7adafca9e359"
   },
   {
     "Path": "src/StereoCamera.h",
-    "SHA256": "A34E017A0C5EEC6B458C85E6BF5B1D83991A8AA593793B83066C5BB38D1EC86A"
+    "SHA256": "5fa2260abc7689f2542ce3d35155f0b7fe09ccf45d981719cc493d7f2bbc6d20"
   },
   {
     "Path": "src/StereoCulling.h",
-    "SHA256": "DC03D886C3865545AD035E944BADDD7478F50728B79FD70FCC0567572606B591"
+    "SHA256": "dc03d886c3865545ad035e944baddd7478f50728b79fd70fcc0567572606b591"
   },
   {
     "Path": "src/UIBlit.h",
-    "SHA256": "89B4D5F9B06996CF9573303BA8FA58B9C2C9247313AB23B72B6DD6C7618A0B0C"
+    "SHA256": "5daefa3b13f2dead2834e2bcfe4abeaac6c632e80366eac50b08b4342fde6a2a"
   },
   {
     "Path": "src/UIOverlay.cpp",
-    "SHA256": "7809F17A04007611AF26F1BBCC53007A235B24F9DB4AF6D78D3116F17131119B"
+    "SHA256": "8b0a7362b9c207ff6c8edd9f0fac20cbb956745a9eae2763ab70a596710e1a0d"
   },
   {
     "Path": "src/UIOverlay.h",
-    "SHA256": "5B68E9EAFB40C203B2581645E611E98F1D8BFEA51531F927ACE194427D792252"
+    "SHA256": "634674f700bdeb38fba392b9906716c03b56d06b407c793924b02bd4d3e3d540"
   },
   {
     "Path": "src/UploadHandoff.h",
-    "SHA256": "DFCDCB0CE7429227AE4AA8F6F94BE33170FC0E88F223B393078CDDAAD0AA9A14"
+    "SHA256": "dfcdcb0ce7429227ae4aa8f6f94be33170fc0e88f223b393078cddaad0aa9a14"
   },
   {
     "Path": "src/UploadPool.h",
-    "SHA256": "37A678436C85B2FD809ABD742B38721683FCDB07AF7F0819295259F119131272"
+    "SHA256": "37a678436c85b2fd809abd742b38721683fcdb07af7f0819295259f119131272"
   },
   {
     "Path": "src/VRMath.h",
-    "SHA256": "2ED2E953DBB8780110FF3E5D8E8D25C6F92E4910B22531E1A07C96C049EAAF32"
+    "SHA256": "2ed2e953dbb8780110ff3e5d8e8d25c6f92e4910b22531e1a07c96c049eaaf32"
   },
   {
     "Path": "src/VRStatus.cpp",
-    "SHA256": "5237F734CB0102354D173617DC5E4F87909C53F1163D75C57AB9DD7B4A47562C"
+    "SHA256": "ab26fda647a902f606e1ee35d020f462e58bae40dcfe927707b5d64f6c07af17"
   },
   {
     "Path": "src/VRStatus.h",
-    "SHA256": "CDCFCDEA578876FBE59E8FBCF496B70310AB3325A3AB06F67C689933333912B1"
+    "SHA256": "19f2f30a1fb8e88970333164a63b56ab63d01de623ce6fdec841226ed810dffe"
+  },
+  {
+    "Path": "src/VRStatusState.h",
+    "SHA256": "4877476d68185e4d29ca3c91e43513ba2fd2dc49879220e473ecc11a066bfe7e"
   },
   {
     "Path": "tests/CharacterLifecycleTests.cpp",
-    "SHA256": "E300276CA8A0CA129A2BD7489E3AE4A7C11CFDA5F81937AC0C9E159459F5CC5F"
+    "SHA256": "e300276ca8a0ca129a2bd7489e3ae4a7c11cfda5f81937ac0c9e159459f5cc5f"
   },
   {
     "Path": "tests/CharacterPoolTests.cpp",
-    "SHA256": "919598EC02254765DC4F97D98B7F3C2ED7DD4E395C90F6642CDE38F8DCCA4CDB"
+    "SHA256": "919598ec02254765dc4f97d98b7f3c2ed7dd4e395c90f6642cde38f8dcca4cdb"
   },
   {
     "Path": "tests/FoveationMaskTests.cpp",
-    "SHA256": "77B6A2A4CB04EEC0514FE2C4C45A7540776A36A6A332FB279942419586B26261"
+    "SHA256": "77b6a2a4cb04eec0514fe2c4c45a7540776a36a6a332fb279942419586b26261"
+  },
+  {
+    "Path": "tests/LeftReticleTests.cpp",
+    "SHA256": "07d0b0b33ebd835a5bd7dabb89a1c4e35a2a488c664e5da2c52c7b9a95bdeb6b"
   },
   {
     "Path": "tests/LoadingGateTests.cpp",
-    "SHA256": "9BE59FD744FC3FCDD2B1DAE20271F2AEA78107B2B3E1A138D71176D9BD71B4BD"
+    "SHA256": "9be59fd744fc3fcdd2b1dae20271f2aea78107b2b3e1a138d71176d9bd71b4bd"
+  },
+  {
+    "Path": "tests/MotionButtonsTests.cpp",
+    "SHA256": "019d8eee8934861bbe8795ed63ecd6a351e355d79a3c1c28e7af182426121503"
+  },
+  {
+    "Path": "tests/MotionCalibrationTests.cpp",
+    "SHA256": "6fd4c8029c4620296d26e7b8c2778a910a3a877bc1cfaeb4fd07dedae9bb5b19"
+  },
+  {
+    "Path": "tests/MotionCombatTests.cpp",
+    "SHA256": "5908beab7307782b828cf05f6a0e2347c478d41bc8391fe513ad9cc250797ff6"
+  },
+  {
+    "Path": "tests/MotionGamepadTests.cpp",
+    "SHA256": "7b662fc0b94a18c7fe323da74daa5e2147a7ee34742fe8d829ced83d2d83f0be"
+  },
+  {
+    "Path": "tests/MotionGripTests.cpp",
+    "SHA256": "c4d387c39dd8e9b2ad02378e3120793e234be66048588e5aa2a72919ca6b52e7"
+  },
+  {
+    "Path": "tests/MotionGuardTests.cpp",
+    "SHA256": "c1a5ffe723f4b6c0d001d007db2202a63d976fe0df9ff872a0626f16505a2fa2"
+  },
+  {
+    "Path": "tests/MotionMathTests.cpp",
+    "SHA256": "5b1fa2bfb502d039f235aff0ab484be02127f4eee3f8987938bf79f52b7ab038"
+  },
+  {
+    "Path": "tests/MotionMeleeTests.cpp",
+    "SHA256": "525c350f6d2504ca56905504607f20674b15a51e8173b8a8c293ecafdd74cc7c"
+  },
+  {
+    "Path": "tests/MotionPowerTests.cpp",
+    "SHA256": "32c10f0b8220abd56b33bed5608b0ac3768c98c268b35a677367b5316ca91027"
+  },
+  {
+    "Path": "tests/MotionShotTests.cpp",
+    "SHA256": "9e2b1692a41e31968ab3a3250d140c0cbeb5658add119d42eaecb51a019be041"
   },
   {
     "Path": "tests/QuadFogTests.cpp",
-    "SHA256": "121921E226A745667DEC92182C6D73C78B4E2748491802172312F8C6E237D029"
+    "SHA256": "121921e226a745667dec92182c6d73c78b4e2748491802172312f8c6e237d029"
   },
   {
     "Path": "tests/QuadLODTests.cpp",
-    "SHA256": "99F35AB1FFE1462013E2933C610B436C9AB2F734294A0FFE508BFFB2700ACBC0"
+    "SHA256": "99f35ab1ffe1462013e2933c610b436c9ab2f734294a0ffe508bffb2700acbc0"
   },
   {
     "Path": "tests/QuadSamplingTests.cpp",
-    "SHA256": "E9FA4A5C85C152D27804C0DE5A99A9EBA367FE868F2474435775083CD154B0AB"
+    "SHA256": "e9fa4a5c85c152d27804c0de5a99a9eba367fe868f2474435775083cd154b0ab"
   },
   {
     "Path": "tests/QuadViewMathTests.cpp",
-    "SHA256": "EBBA52F69FAF4F00C2C9762818A4AC16363DBB5B89C004A443964074AAA31CFB"
+    "SHA256": "ebba52f69faf4f00c2c9762818a4ac16363dbb5b89c004a443964074aaa31cfb"
   },
   {
     "Path": "tests/RadialShadowTests.cpp",
-    "SHA256": "BEDDD76FF516AB394A0F201AF8B8F6B8B8B6C0A086C9498948332831FDA958AA"
+    "SHA256": "beddd76ff516ab394a0f201af8b8f6b8b8b6c0a086c9498948332831fda958aa"
+  },
+  {
+    "Path": "tests/SettingsMenuTests.cpp",
+    "SHA256": "c2bb2e3c5f89bc685d6774ab5eb183d9b41665941db6333b6a1e5deef45f5e21"
   },
   {
     "Path": "tests/VRMathTests.cpp",
-    "SHA256": "0E269CEB71F5824B6951893136FACAF3EFEE8F7E36BD023F5AA3A59684A02445"
+    "SHA256": "0e269ceb71f5824b6951893136facaf3efee8f7e36bd023f5aa3a59684a02445"
+  },
+  {
+    "Path": "THIRD_PARTY_NOTICES.md",
+    "SHA256": "fe660b0a0ced3aa3313ea7582fe7f05eef6b31e6443a8619f016610ede2c9db6"
   },
   {
     "Path": "tools/BufferUploadGpuTest.cpp",
-    "SHA256": "3B24D41DF804AF46048D572AAB5E20F7AA9004BA11E70D2A40DD413EE923479A"
+    "SHA256": "92fd09e30ff7d0eb0c85bc9b4168c70be357c7aae5e8903f079d851e8ad0df5e"
   },
   {
     "Path": "tools/FoveationGpuTest.cpp",
-    "SHA256": "57E0824012A8E4915668D5E54CEBD21743F28BABF0AD03089212067ADB0FD7DD"
+    "SHA256": "57e0824012a8e4915668d5e54cebd21743f28babf0ad03089212067adb0fd7dd"
   },
   {
     "Path": "tools/GroundFogGpuValidation.cpp",
-    "SHA256": "1F4B13A7DD685A4D25C78D95F2423F298E50394B602DE69DF28C3E9220865703"
+    "SHA256": "1f4b13a7dd685a4d25c78d95f2423f298e50394b602de69df28c3e9220865703"
   },
   {
     "Path": "tools/HunterControlsValidation.cpp",
-    "SHA256": "E22ADC6857DE1BCC0B8ABE8F9A52DECBDEAC775E877DB805EFCFF469C7D723CC"
+    "SHA256": "70dcdae8821cf269a47b3f4e0ac46139f899d39a97dc4201bcc5164a5e9510c8"
   },
   {
     "Path": "tools/HunterGpuValidation.cpp",
-    "SHA256": "03983FF1A6D410DD00571138782D79CAD97F3D63A24C52CE560BAAC80F876417"
+    "SHA256": "03983ff1a6d410dd00571138782d79cad97f3d63a24c52ce560baac80f876417"
   },
   {
     "Path": "tools/MarkedEffectGpuValidation.cpp",
-    "SHA256": "3830A0728E0436EC54D916B62B164144D2F6C6E8787BAD48C047AD41421D45A1"
+    "SHA256": "dc9c22d07803df005942f3fc572272e87b7f39fc96a0c03bc19eb1b99ed202d2"
   },
   {
     "Path": "tools/OverlayGpuTest.cpp",
-    "SHA256": "565233D1DB26126DE57E6A01B65CC0FDF7B4197FD91E428AF5BBF6AE0312AEA7"
+    "SHA256": "3d542048fc224e00151348674a28248f78b4d8fbdd12463a6891d81c510bc0c4"
   },
   {
     "Path": "tools/QuadViewGpuTest.cpp",
-    "SHA256": "BB7C3D4081C4E5F5CCF740B6DC7EEE8456ED31D548F254B172FF6385BF7B302E"
+    "SHA256": "f20333a3548b14642b125961a1de11494a424b9b5cde0ba76ec46bd3b4403457"
+  },
+  {
+    "Path": "tools/ReticleGpuTest.cpp",
+    "SHA256": "23c1974e2d58c95b22bceaed36be32fb52f659527a5cff8df6f2158cff8afdea"
+  },
+  {
+    "Path": "tools/SettingsPreview.cpp",
+    "SHA256": "ba576d4ebcc982ad2b2d911721a60e7fd6bcb00ac17f592a17b0b58f356f2e96"
   },
   {
     "Path": "tools/SHADER-HUNTER.md",
-    "SHA256": "8B7BF17FE52C6FA60FD0B894ABBCAC4CF000B97740B4AB881924DF40F3C70C25"
-  },
-  {
-    "Path": "vendor/minhook/LICENSE.txt",
-    "SHA256": "4F21F857550D7BE854DA6EA5F2DA4E6775CA4E3FBB535E4F3D961C47D0BF3335"
+    "SHA256": "8b7bf17fe52c6fa60fd0b894abbcac4cf000b97740b4ab881924df40f3c70c25"
   },
   {
     "Path": "vendor/minhook/include/MinHook.h",
-    "SHA256": "C3608E584BD9659AEBDBB4C8C82585605989193623F240552D35C43311B3D31A"
+    "SHA256": "c3608e584bd9659aebdbb4c8c82585605989193623f240552d35c43311b3d31a"
+  },
+  {
+    "Path": "vendor/minhook/LICENSE.txt",
+    "SHA256": "4f21f857550d7be854da6ea5f2da4e6775ca4e3fbb535e4f3d961c47d0bf3335"
   },
   {
     "Path": "vendor/minhook/src/buffer.c",
-    "SHA256": "69045B390E0F18CF149EA0451AE750F389654EB8D2ED7F2F89C7FF04B7909519"
+    "SHA256": "69045b390e0f18cf149ea0451ae750f389654eb8d2ed7f2f89c7ff04b7909519"
   },
   {
     "Path": "vendor/minhook/src/buffer.h",
-    "SHA256": "175EC5496C020509CF4C7670322B51B5BCD5B63A345BFEFC4A19B43675857FA7"
-  },
-  {
-    "Path": "vendor/minhook/src/hook.c",
-    "SHA256": "4005D39875CA4B8A957AABBA73BD053CBA77E50A8B383D48E0CB44C13F26669B"
-  },
-  {
-    "Path": "vendor/minhook/src/trampoline.c",
-    "SHA256": "824ED887EC9DA606960962AF8973205D1F97CD03241E75517EBA485280FB6377"
-  },
-  {
-    "Path": "vendor/minhook/src/trampoline.h",
-    "SHA256": "23681F7768D5DBD23EA14B45BA64E488A337501F23122253C532B05DBED4B85F"
+    "SHA256": "175ec5496c020509cf4c7670322b51b5bcd5b63a345bfefc4a19b43675857fa7"
   },
   {
     "Path": "vendor/minhook/src/hde/hde32.c",
-    "SHA256": "2D4D7DD73D609028822AAF71AC05112B83FE6CC2AE2D6D71FA051B3FC6ACFC43"
+    "SHA256": "2d4d7dd73d609028822aaf71ac05112b83fe6cc2ae2d6d71fa051b3fc6acfc43"
   },
   {
     "Path": "vendor/minhook/src/hde/hde32.h",
-    "SHA256": "754579FBCEC5F64FA229646CEECB241C0B7F31C8A0BB12370E604C316C569315"
+    "SHA256": "754579fbcec5f64fa229646ceecb241c0b7f31c8a0bb12370e604c316c569315"
   },
   {
     "Path": "vendor/minhook/src/hde/hde64.c",
-    "SHA256": "06B588A5140E15F0A55E13DDADC7E3A4648F3223CEFAB2D5285B796A422BB9F5"
+    "SHA256": "06b588a5140e15f0a55e13ddadc7e3a4648f3223cefab2d5285b796a422bb9f5"
   },
   {
     "Path": "vendor/minhook/src/hde/hde64.h",
-    "SHA256": "FD5B39E2865E12B9525EBDA8FD9E9658B341EAD5932D1BCB412A189F81CA42CA"
+    "SHA256": "fd5b39e2865e12b9525ebda8fd9e9658b341ead5932d1bcb412a189f81ca42ca"
   },
   {
     "Path": "vendor/minhook/src/hde/pstdint.h",
-    "SHA256": "975488009779EA99C7E04B83A160397D5CD7195CB5BF6AD79180805F756C7D00"
+    "SHA256": "975488009779ea99c7e04b83a160397d5cd7195cb5bf6ad79180805f756c7d00"
   },
   {
     "Path": "vendor/minhook/src/hde/table32.h",
-    "SHA256": "E56F8641BD9133C1B99A1E6555B19EEBE7ED663E5EA8DE4EDBE74BA461161AB4"
+    "SHA256": "e56f8641bd9133c1b99a1e6555b19eebe7ed663e5ea8de4edbe74ba461161ab4"
   },
   {
     "Path": "vendor/minhook/src/hde/table64.h",
-    "SHA256": "0B6C69AD498E67907E0C574AB06123AEE4EC30C99FA181099EA929A8D820BFC1"
+    "SHA256": "0b6c69ad498e67907e0c574ab06123aee4ec30c99fa181099ea929a8d820bfc1"
   },
   {
-    "Path": "vendor/nvapi/License.txt",
-    "SHA256": "84726B60C17FE0F71F92A6C074C3D4087370886EBA5D21CCC4EC55DB37D6C8BA"
+    "Path": "vendor/minhook/src/hook.c",
+    "SHA256": "4005d39875ca4b8a957aabba73bd053cba77e50a8b383d48e0cb44c13f26669b"
   },
   {
-    "Path": "vendor/nvapi/nvapi_lite_common.h",
-    "SHA256": "3904BAAB8E8501A53746DDF4E5B13A2E1D5ACD6EE50F8C3C2EADD8E4D62C55F2"
+    "Path": "vendor/minhook/src/trampoline.c",
+    "SHA256": "824ed887ec9da606960962af8973205d1f97cd03241e75517eba485280fb6377"
   },
   {
-    "Path": "vendor/nvapi/nvapi_lite_d3dext.h",
-    "SHA256": "2322DB28A2F7384FF6DF6FD1110B48E99660FA29956A2CBCD28A9D7157017E1A"
-  },
-  {
-    "Path": "vendor/nvapi/nvapi_lite_salend.h",
-    "SHA256": "92017F8E26F585601F4EAAC475FA9E542EAA2F99A80E376DDE52F2F73AB18E67"
-  },
-  {
-    "Path": "vendor/nvapi/nvapi_lite_salstart.h",
-    "SHA256": "9DB770E52947B33D68B0C1F17BC21EDD9D736B824CCECEE2C5C527D48A89BE93"
-  },
-  {
-    "Path": "vendor/nvapi/nvapi_lite_sli.h",
-    "SHA256": "2A9C75FAECB32BC7A5237A4B83CC28A6A488C75493E44BF28688ABF3FEC01A34"
-  },
-  {
-    "Path": "vendor/nvapi/nvapi_lite_stereo.h",
-    "SHA256": "BD6FE69136CFF36C73A9967A7CEF37186791D9B7C3EB3AE7AC61B4EFA628325B"
-  },
-  {
-    "Path": "vendor/nvapi/nvapi_lite_surround.h",
-    "SHA256": "197AD1E4762B2243904B0A13418747436AE70E4824099BF56BE4804C4C29956F"
-  },
-  {
-    "Path": "vendor/nvapi/nvapi.h",
-    "SHA256": "76BBB71107C1388134D41712BED56BB6D80EC426F9BB2C168E2D6941B90F16CA"
-  },
-  {
-    "Path": "vendor/nvapi/UPSTREAM.txt",
-    "SHA256": "8BC7F0EDD6F546972EA31FCE5BB94F0CFE43742E0ECB132207DFF417C1CC44B6"
+    "Path": "vendor/minhook/src/trampoline.h",
+    "SHA256": "23681f7768d5dbd23ea14b45ba64e488a337501f23122253c532b05dbed4b85f"
   },
   {
     "Path": "vendor/nvapi/amd64/nvapi64.lib",
-    "SHA256": "901E479E548D41C30688C7481F0C6353C0BE7FDEE978796D27D87C32E19CE172"
+    "SHA256": "901e479e548d41c30688c7481f0c6353c0be7fdee978796d27d87c32e19ce172"
   },
   {
-    "Path": "vendor/openxr/jsoncpp-LICENSE.txt",
-    "SHA256": "ECF1A272AF5D660ED0054701B5662E6A9F208B56502DC67983FCE60A657D58B2"
+    "Path": "vendor/nvapi/License.txt",
+    "SHA256": "84726b60c17fe0f71f92a6c074c3d4087370886eba5d21ccc4ec55db37d6c8ba"
   },
   {
-    "Path": "vendor/openxr/LICENSE",
-    "SHA256": "3DDF9BE5C28FE27DAD143A5DC76EEA25222AD1DD68934A047064E56ED2FA40C5"
+    "Path": "vendor/nvapi/nvapi.h",
+    "SHA256": "76bbb71107c1388134d41712bed56bb6d80ec426f9bb2c168e2d6941b90f16ca"
   },
   {
-    "Path": "vendor/openxr/include/openxr/openxr_loader_negotiation.h",
-    "SHA256": "7644950C7CA7FBEFF2498C945B808836EC1D146630F823C7A18843BC1B2CE97B"
+    "Path": "vendor/nvapi/nvapi_lite_common.h",
+    "SHA256": "3904baab8e8501a53746ddf4e5b13a2e1d5acd6ee50f8c3c2eadd8e4d62c55f2"
   },
   {
-    "Path": "vendor/openxr/include/openxr/openxr_platform_defines.h",
-    "SHA256": "7DC30AD27F1082A71F84F5F5ADF10762558FC9FE57FDC7628D796D22BE3B0DBE"
+    "Path": "vendor/nvapi/nvapi_lite_d3dext.h",
+    "SHA256": "2322db28a2f7384ff6df6fd1110b48e99660fa29956a2cbcd28a9d7157017e1a"
   },
   {
-    "Path": "vendor/openxr/include/openxr/openxr_platform.h",
-    "SHA256": "F17E6D752E0065EDE9F2A4C8932155ACFF96462306A2468A67A6AD77484641D8"
+    "Path": "vendor/nvapi/nvapi_lite_salend.h",
+    "SHA256": "92017f8e26f585601f4eaac475fa9e542eaa2f99a80e376dde52f2f73ab18e67"
   },
   {
-    "Path": "vendor/openxr/include/openxr/openxr_reflection_parent_structs.h",
-    "SHA256": "0FC37C8FEB48C64679DE3589C48E920AE1F13F577F3C57B9C39DEA17AC06F391"
+    "Path": "vendor/nvapi/nvapi_lite_salstart.h",
+    "SHA256": "9db770e52947b33d68b0c1f17bc21edd9d736b824ccecee2c5c527d48a89be93"
   },
   {
-    "Path": "vendor/openxr/include/openxr/openxr_reflection_structs.h",
-    "SHA256": "CB99A4BD6953EBD38AD89DB57D2BC0E122A212183BEFFEDED8D70E5F9ACA4797"
+    "Path": "vendor/nvapi/nvapi_lite_sli.h",
+    "SHA256": "2a9c75faecb32bc7a5237a4b83cc28a6a488c75493e44bf28688abf3fec01a34"
   },
   {
-    "Path": "vendor/openxr/include/openxr/openxr_reflection.h",
-    "SHA256": "0B784995BE7B596E51D8F7E88DC1C216CDC324CFDEE8DFC2180A6E51382B7CCE"
+    "Path": "vendor/nvapi/nvapi_lite_stereo.h",
+    "SHA256": "bd6fe69136cff36c73a9967a7cef37186791d9b7c3eb3ae7ac61b4efa628325b"
+  },
+  {
+    "Path": "vendor/nvapi/nvapi_lite_surround.h",
+    "SHA256": "197ad1e4762b2243904b0a13418747436ae70e4824099bf56be4804c4c29956f"
+  },
+  {
+    "Path": "vendor/nvapi/UPSTREAM.txt",
+    "SHA256": "8bc7f0edd6f546972ea31fce5bb94f0cfe43742e0ecb132207dff417c1cc44b6"
   },
   {
     "Path": "vendor/openxr/include/openxr/openxr.h",
-    "SHA256": "038DB3BEABFA65743770F46E56F36E5BAD1F67CD6A23E7F91AD69FFBC37A406D"
+    "SHA256": "038db3beabfa65743770f46e56f36e5bad1f67cd6a23e7f91ad69ffbc37a406d"
+  },
+  {
+    "Path": "vendor/openxr/include/openxr/openxr_loader_negotiation.h",
+    "SHA256": "7644950c7ca7fbeff2498c945b808836ec1d146630f823c7a18843bc1b2ce97b"
+  },
+  {
+    "Path": "vendor/openxr/include/openxr/openxr_platform.h",
+    "SHA256": "f17e6d752e0065ede9f2a4c8932155acff96462306a2468a67a6ad77484641d8"
+  },
+  {
+    "Path": "vendor/openxr/include/openxr/openxr_platform_defines.h",
+    "SHA256": "7dc30ad27f1082a71f84f5f5adf10762558fc9fe57fdc7628d796d22be3b0dbe"
+  },
+  {
+    "Path": "vendor/openxr/include/openxr/openxr_reflection.h",
+    "SHA256": "0b784995be7b596e51d8f7e88dc1c216cdc324cfdee8dfc2180a6e51382b7cce"
+  },
+  {
+    "Path": "vendor/openxr/include/openxr/openxr_reflection_parent_structs.h",
+    "SHA256": "0fc37c8feb48c64679de3589c48e920ae1f13f577f3c57b9c39dea17ac06f391"
+  },
+  {
+    "Path": "vendor/openxr/include/openxr/openxr_reflection_structs.h",
+    "SHA256": "cb99a4bd6953ebd38ad89db57d2bc0e122a212183beffeded8d70e5f9aca4797"
+  },
+  {
+    "Path": "vendor/openxr/jsoncpp-LICENSE.txt",
+    "SHA256": "ecf1a272af5d660ed0054701b5662e6a9f208b56502dc67983fce60a657d58b2"
   },
   {
     "Path": "vendor/openxr/lib/openxr_loader.lib",
-    "SHA256": "07A300FEDCA4E54975C87DC554DE1759127382C19E19D784434C62B49E4A8AC1"
+    "SHA256": "07a300fedca4e54975c87dc554de1759127382c19e19d784434c62b49e4a8ac1"
+  },
+  {
+    "Path": "vendor/openxr/LICENSE",
+    "SHA256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5"
   }
 ]

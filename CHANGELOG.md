@@ -1,3 +1,15 @@
+# Changelog
+
+## v0.2.0 - 2026-12-07
+
+- Exact-build support updated to game 1.31.004 / Unity 6000.3.21f1.
+- Optional OpenXR hands/arm IK, native Xbox input and controller spell/bow/knife aiming.
+- Native two-handed support grips, calibrated physical melee, block/parry and optional native bashes.
+- Swing-released heavy charging with trigger latch preserved across tracking gaps.
+- Anchored headset settings, guided pose/swing calibration and proximity/message controls.
+- Left-spell chevron, visible cursor, virtual-screen quick select/lockpicking and optional red vignette removal.
+- Keyboard settings work with motion controls off. Restart is required to restore normal WASD after switching from motion input.
+
 # 0.1.0 - 2026-10-22
 
 First public experimental release, based on the headset-accepted Stage58 runtime.

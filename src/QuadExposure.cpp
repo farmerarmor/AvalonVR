@@ -18,7 +18,7 @@ void Setup(void* self,void* method){
     bool link=active&&view>0&&reference;
     if(view>=0){setParent(self,link?reference:nullptr,false,1.f,parentMethod);if(active&&view>0&&!reference)++declined;}
     setup(self,method);
-    if(view>=0){memcpy(&last[view],(uint8_t*)self+1936,sizeof(Exposure));
+    if(view>=0){memcpy(&last[view],(uint8_t*)self+1944,sizeof(Exposure));
         if(active&&view==0){reference=self;++roots;}
         else if(link&&last[view].parent&&last[view].current&&!last[view].own)++linked[view];
     }
@@ -31,10 +31,10 @@ bool Install(){
     auto hd=il::Class("UnityEngine.Rendering.HighDefinition","HDCamera");auto mod=GetModuleHandleW(L"GameAssembly.dll");
     auto nested=(void*(*)(void*,void**))GetProcAddress(mod,"il2cpp_class_get_nested_types");auto size=(int(*)(void*,uint32_t*))GetProcAddress(mod,"il2cpp_class_value_size");void* exposure{};void* it{};
     while(nested&&hd){auto c=nested(hd,&it);if(!c)break;if(!strcmp(il::class_get_name(c),"ExposureTextures")){exposure=c;break;}}
-    uint32_t align{};bool valid=hd&&exposure&&size&&size(exposure,&align)==40&&Field(hd,"camera",56,"UnityEngine.Camera")&&Field(hd,"m_ExposureTextures",1936,"UnityEngine.Rendering.HighDefinition.HDCamera.ExposureTextures")&&Field(exposure,"useCurrentCamera",16,"System.Boolean")&&Field(exposure,"parent",24,"UnityEngine.Rendering.RTHandle")&&Field(exposure,"current",32,"UnityEngine.Rendering.RTHandle")&&Field(exposure,"previous",40,"UnityEngine.Rendering.RTHandle")&&Field(exposure,"useFetchedExposure",48,"System.Boolean")&&Field(exposure,"fetchedGpuExposure",52,"System.Single");
+    uint32_t align{};bool valid=hd&&exposure&&size&&size(exposure,&align)==40&&Field(hd,"camera",56,"UnityEngine.Camera")&&Field(hd,"m_ExposureTextures",1944,"UnityEngine.Rendering.HighDefinition.HDCamera.ExposureTextures")&&Field(exposure,"useCurrentCamera",16,"System.Boolean")&&Field(exposure,"parent",24,"UnityEngine.Rendering.RTHandle")&&Field(exposure,"current",32,"UnityEngine.Rendering.RTHandle")&&Field(exposure,"previous",40,"UnityEngine.Rendering.RTHandle")&&Field(exposure,"useFetchedExposure",48,"System.Boolean")&&Field(exposure,"fetchedGpuExposure",52,"System.Single");
     auto m=hd?il::Find(hd,"SetupExposureTextures",0):nullptr;parentMethod=hd?il::Find(hd,"SetParentCamera",3):nullptr;
     const uint8_t a[]={0x40,0x57,0x48,0x83,0xec,0x30},b[]={0x48,0x89,0x5c,0x24,0x08};
-    valid&=Method(m,0x7f05a50,a,sizeof(a))&&Method(parentMethod,0x7f04610,b,sizeof(b));
+    valid&=Method(m,0x82f0f90,a,sizeof(a))&&Method(parentMethod,0x82efb50,b,sizeof(b));
     if(parentMethod)valid&=!strcmp(il::type_get_name(il::method_get_param(parentMethod,0)),"UnityEngine.Rendering.HighDefinition.HDCamera")&&!strcmp(il::type_get_name(il::method_get_param(parentMethod,1)),"System.Boolean")&&!strcmp(il::type_get_name(il::method_get_param(parentMethod,2)),"System.Single");
     if(valid){setParent=(decltype(setParent))((il::Method*)parentMethod)->pointer;auto p=((il::Method*)m)->pointer;auto c=MH_CreateHook(p,&Setup,(void**)&setup),e=c==MH_OK?MH_EnableHook(p):MH_ERROR_NOT_CREATED;installed=c==MH_OK&&e==MH_OK;Log("Quad shared exposure hook=%d/%d requested=%d; native parent GPU copy, distinct per-view textures",c,e,requested);}
     else Log("Quad shared exposure exact-build validation failed; native exposure retained");

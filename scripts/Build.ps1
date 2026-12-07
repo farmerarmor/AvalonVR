@@ -10,7 +10,7 @@ if ($LASTEXITCODE) { throw 'Build failed' }
 & ctest --test-dir $buildPath -C RelWithDebInfo --output-on-failure
 if ($LASTEXITCODE) { throw 'Tests failed' }
 $payload=Join-Path $buildPath 'bin\RelWithDebInfo'
-foreach ($file in @('Launch-AvalonVR.ps1','Launch-AvalonVR.cmd','README.md')) {
+foreach ($file in @('Launch-AvalonVR.ps1','Launch-AvalonVR.cmd','README.md','AvalonVR-bow-reticle.bin')) {
  Copy-Item -LiteralPath (Join-Path $sourceRoot "package\$file") -Destination $payload -Force
 }
 if (-not (Test-Path -LiteralPath (Join-Path $payload 'AvalonVR.ini'))) {

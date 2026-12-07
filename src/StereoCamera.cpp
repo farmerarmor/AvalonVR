@@ -17,7 +17,13 @@
 #include "QuadSampling.h"
 #include "QuadExposure.h"
 #include "QuadFog.h"
+#include "MotionControls.h"
+#include "MotionGrip.h"
+#include "MotionMelee.h"
+#include "SettingsMenu.h"
+#include <type_traits>
 #include <MinHook.h>
+#include <atomic>
 #include <string>
 #include <vector>
 namespace {
@@ -33,6 +39,7 @@ void(*endCamera)(void*,void*,void*);
 void(*beginCamera)(void*,void*,void*);
 uint32_t mask{};uint64_t activeFrame{},serial{};
 bool centered{},enabled=true;Vec3 origin{};Quat originYaw{};
+std::atomic_bool recenterRequested{};
 bool skipDesktop{},eyeDLSS{},dlssAfterPost{};bool resetEyeHistory{};
 bool matchPeripheralMips{};void* materialMipBiasField{};
 bool matchEyeClipPlanes=true,clipDiagnostics{};uint64_t clipLabelUntil{},clipCaptureAt{};
@@ -141,16 +148,19 @@ void EndCamera(void* ctx,void* camera,void* method){
     if(IsEye(camera))issueRenderEvent((void*)&HunterEye,-1);
 }
 void BeginCamera(void* ctx,void* camera,void* method){
+    if(IsEye(camera))motiongrip::PinForRender();
     for(unsigned v=0;v<activeViews;++v)if(camera==eyes[activeSlots[v]].camera)issueRenderEvent((void*)&HunterEye,v&1);
     beginCamera(ctx,camera,method);
 }
 void Render(void* pipeline,void* ctx,void* list,void* method){
+    settingsmenu::Tick();
     static bool reported{};if(!reported){Log("HDRP concrete Render callback reached");reported=true;}
     vrstatus::Tick();
     ReportCharacterPools();
     hunter::Tick(lastHero&&enabled&&xr::IsReady()&&!manualMenu);if(hunter::CaptureRequested())xr::RequestCapture();
-    if(Pressed(VK_F1)){enabled=!enabled;Log("Stereo enabled=%d",enabled);}
-    if(Pressed(VK_F2)){centered=false;xr::ReanchorMenus();Log("Recenter requested");}
+    if(Pressed(VK_F1)){motioncontrols::CancelCalibration("stereo toggle");enabled=!enabled;Log("Stereo enabled=%d",enabled);}
+    bool controllerRecenter=recenterRequested.exchange(false);
+    if(Pressed(VK_F2)||controllerRecenter){motioncontrols::CancelCalibration("recenter");centered=false;xr::ReanchorMenus();Log("Recenter requested controller=%d",controllerRecenter);}
     if(Pressed(VK_F4)){xr::RequestCapture();hunter::RequestShadowConsumers();}
     DWORD foregroundPID{};GetWindowThreadProcessId(GetForegroundWindow(),&foregroundPID);
     auto tune=tuningKeys.Update(GetTickCount64(),(GetAsyncKeyState(VK_OEM_PLUS)&0x8000)||(GetAsyncKeyState(VK_ADD)&0x8000),
@@ -162,7 +172,7 @@ void Render(void* pipeline,void* ctx,void* list,void* method){
         else if(GetAsyncKeyState(VK_SHIFT)&0x8000){bool border=xr::ToggleQuadDebug();vrstatus::Message(border?"Quad focus border ON":"Quad focus border OFF");}
         else {bool quad=xr::ToggleQuadViews();resetEyeHistory=true;statusDirty=true;vrstatus::Message(quad?"Quad views ON | Ctrl+F12 compare":"Stereo views | Ctrl+F12 quad views");}
     }
-    if(Pressed(VK_F3)){manualMenu=!manualMenu;Log("Manual menu layer=%d",manualMenu);}
+    if(Pressed(VK_F3)){if(GetAsyncKeyState(VK_CONTROL)&0x8000){if(GetAsyncKeyState(VK_SHIFT)&0x8000){if(foregroundPID==GetCurrentProcessId())motionmelee::RequestPowerCalibration();}else motioncontrols::Calibrate();}else{motioncontrols::CancelCalibration("manual menu");manualMenu=!manualMenu;Log("Manual menu layer=%d",manualMenu);}}
     if(Pressed(VK_F8)){bool controlDown=(GetAsyncKeyState(VK_CONTROL)&0x8000)!=0;if(controlDown&&(GetAsyncKeyState(VK_SHIFT)&0x8000)){bool fog=quadfog::Toggle();resetEyeHistory=true;statusDirty=true;vrstatus::Message(fog?"Matched fog sampling ON | Ctrl+Shift+F8 compare":"Native fog sampling | Ctrl+Shift+F8 restore");}else if(controlDown&&radialCompare){radialShadows=!radialShadows;resetEyeHistory=true;radialLabelUntil=GetTickCount64()+6000;xr::RequestCapture();Log("Player-centered shadow cascades requested=%d (Ctrl+F8)",radialShadows);}else if(controlDown&&shadowCompare){sharedCulling=!sharedCulling;resetEyeHistory=true;shadowLabelUntil=GetTickCount64()+6000;xr::RequestCapture();Log("Shared shadow camera requested=%d (Ctrl+F8)",sharedCulling);}else if(controlDown&&clipDiagnostics){matchEyeClipPlanes=!matchEyeClipPlanes;resetEyeHistory=true;clipLabelUntil=GetTickCount64()+6000;clipCaptureAt=GetTickCount64()+2000;Log("Eye depth correction requested=%d (Ctrl+F8)",matchEyeClipPlanes);}else if(!controlDown){skipDesktop=!skipDesktop;statusDirty=true;Log("Performance desktop skip requested=%d",skipDesktop);}}
     if(Pressed(VK_F10)){eyeDLSS=!eyeDLSS;resetEyeHistory=true;statusDirty=true;Log("Performance eye DLSS requested=%d",eyeDLSS);}
     auto ini=modulePath.parent_path()/L"AvalonVR.ini";
@@ -190,6 +200,7 @@ void Render(void* pipeline,void* ctx,void* list,void* method){
     if(Pressed(VK_INSERT)){dlssAfterPost=!dlssAfterPost;resetEyeHistory=true;statusDirty=true;Log("Native DLSS after-post requested=%d",dlssAfterPost);}
     if(!enabled||(!xr::IsReady()&&!force)||!list){shadowcull::StopRadial();render(pipeline,ctx,list,method);return;}
     void* hero=getHero?il::Invoke(getHero):nullptr;
+    motioncontrols::Reference(hero,{},{},{},{},false);
     if(hero!=lastHero){lastHero=hero;worldReadyAt=hero?GetTickCount64()+8000:0;clipCaptureAt=hero&&clipDiagnostics?worldReadyAt+2000:0;Log("Hero transition=%p stereoNotBefore=%llu",hero,worldReadyAt);centered=false;ui::ResetAfterLoad();resetEyeHistory=true;statusDirty=true;}
     static bool nativeLoadingGuard=GetPrivateProfileIntW(L"Debug",L"NativeLoadingGuard",1,ini.c_str())!=0;
     static loading::Gate loadingGate;
@@ -199,7 +210,10 @@ void Render(void* pipeline,void* ctx,void* list,void* method){
         ui::ResetAfterLoad();resetEyeHistory=true;statusDirty=true;centered=false;
         Log("Native loading guard entered=%d exited=%d available=%d loading=%d hero=%p; original camera list retained until ready",loadDecision.entered,loadDecision.exited,loadingState.available,loadingState.active,hero);
     }
-    bool menu=manualMenu||!hero||GetTickCount64()<worldReadyAt||loadDecision.nativeOnly;xr::SetMenuVisible(menu);
+    auto modal=hero&&!loadDecision.nativeOnly?ui::VirtualScreen():modalscreen::Kind::None;
+    static auto previousModal=modalscreen::Kind::None;
+    if(modal!=previousModal){previousModal=modal;resetEyeHistory=true;statusDirty=true;motioncontrols::CancelCalibration("virtual screen transition");Log("Native virtual screen mode=%s",modalscreen::Name(modal));}
+    bool menu=manualMenu||!hero||GetTickCount64()<worldReadyAt||loadDecision.nativeOnly||modal!=modalscreen::Kind::None;xr::SetMenuVisible(menu);
     static bool lastMenu=true;if(menu!=lastMenu){Log("Menu layer visible=%d",menu);lastMenu=menu;}
     if(menu){shadowcull::StopRadial();xr::Frame frame{};frame.id=++serial;xr::Begin(frame);render(pipeline,ctx,list,method);return;}
     void* camera=il::Invoke(getMain);int count=il::Value<int>(il::Call(list,"get_Count"));
@@ -223,6 +237,7 @@ void Render(void* pipeline,void* ctx,void* list,void* method){
     for(unsigned i=0;i<activeViews;++i){viewPos[i]=xrFrame?convertPos(frame.views[i].pose.position):Vec3{(i&1?.032f:-.032f),0,0};viewRot[i]=xrFrame?convertRot(frame.views[i].pose.orientation):Quat{};}
     if(!centered){origin={(viewPos[0].x+viewPos[1].x)*.5f,(viewPos[0].y+viewPos[1].y)*.5f,(viewPos[0].z+viewPos[1].z)*.5f};originYaw=Yaw(viewRot[0]);centered=true;Log("Centered head position=(%.3f %.3f %.3f)",origin.x,origin.y,origin.z);}
     Quat heading=Mul(Yaw(baseRot),Inv(originYaw));
+    motioncontrols::Reference(hero,basePos,heading,origin,baseRot,true);
     float nearZ=il::Value<float>(il::Call(camera,"get_nearClipPlane"));float farZ=il::Value<float>(il::Call(camera,"get_farClipPlane"));nearZ=std::max(.03f,nearZ);farZ=std::max(nearZ+1,farZ);
     bool no=false;int noAA=0;
     il::Call(eyeList,"Clear");
@@ -292,7 +307,7 @@ void Render(void* pipeline,void* ctx,void* list,void* method){
         quadfog::End();
         quadexposure::End();
         shadowcull::End();
-        if(report){Log("Native DLSS after-post applied=%d",dlss.AppliedAfterPost());ReportEyeSettings(sourceHD);quadexposure::Report();quadfog::Report();}
+        if(report){Log("Native DLSS after-post applied=%d",dlss.AppliedAfterPost());ReportEyeSettings(sourceHD);quadexposure::Report();quadfog::Report();motioncontrols::Report();}
         // HDRP can take a frame to apply a new scale. Refresh only while the
         // label is visible, without extending its lifetime or dirtying unchanged text.
         auto statusNow=GetTickCount64();bool restartStatus=statusDirty;
@@ -310,8 +325,7 @@ void Render(void* pipeline,void* ctx,void* list,void* method){
     issueRenderEvent((void*)&PairSceneEnd,(int)frame.id);
     auto labelNow=GetTickCount64();if(clipDiagnostics&&clipCaptureAt&&labelNow>=clipCaptureAt){auto output=modulePath.parent_path()/L"shader-hunter"/((matchEyeClipPlanes?L"depth-corrected-":L"depth-legacy-")+std::to_wstring(labelNow));hunter::CaptureNativeInputs(0xc46d40fa169e0c5eull,2,output,8);xr::RequestCapture();clipCaptureAt=0;Log("Bounded native inputs requested for user mark 6: %ls",output.c_str());}
     static uint64_t hunterLabelAt{};if(labelNow>=hunterLabelAt){auto label=hunter::Label();if(!label.empty())vrstatus::Message(label.c_str());else if(labelNow<radialLabelUntil)vrstatus::Message(radialShadows?(shadowcull::RadialActive()?"Shadow fix ON (shorter range) | Ctrl+F8 compare":"Shadow fix unavailable; native retained"):"Shadow fix OFF | Ctrl+F8 enable");else if(labelNow<shadowLabelUntil)vrstatus::Message(sharedCulling?"Shared shadow camera ON | Ctrl+F8 compare":"Separate shadow cameras (legacy) | Ctrl+F8 restore");else if(labelNow<clipLabelUntil)vrstatus::Message(matchEyeClipPlanes?"Depth correction ON | Ctrl+F8 compare":"Depth correction OFF (legacy) | Ctrl+F8 restore");hunterLabelAt=labelNow+200;}
-    static auto cursorVisible=il::Find("UnityEngine","Cursor","get_visible",0),cursorLock=il::Find("UnityEngine","Cursor","get_lockState",0);
-    bool menuUI=il::Value<bool>(il::Invoke(cursorVisible))&&il::Value<int>(il::Invoke(cursorLock))!=1;
+    bool menuUI=ui::MenuActive();
     // Use the same recentered game heading as the native world. Menu camera
     // pitch can point straight up into the game's avatar-rendering scene;
     // preserve the VR horizon instead of inheriting that offscreen setup.
@@ -320,6 +334,7 @@ void Render(void* pipeline,void* ctx,void* list,void* method){
     auto aim=aimui::Prepare(camera,hero);auto xrTarget=GamePointToXR(aim.worldPoint,basePos,heading,origin);
     auto oq=frame.views[0].pose.orientation;Quat xrRotation{oq.x,oq.y,oq.z,oq.w};
     ui::Render(ctx,camera,frame.id,aim,xrTarget,xrRotation);
+    auto leftAim=aimui::PrepareLeftSpell(hero);if(leftAim.visible)xr::PublishLeftSpellReticle(frame.id,GamePointToXR(leftAim.worldPoint,basePos,heading,origin),xrRotation);
     issueRenderEvent((void*)&PairRendered,(int)frame.id);
     xr::Publish(textures[0],textures[1],frame.id,frame.quad?0:mask);
     static int pointerChecks=0;
@@ -331,6 +346,25 @@ void Render(void* pipeline,void* ctx,void* list,void* method){
     if(firstCapture){firstCapture=false;xr::RequestCapture();}
     if(report){Log("Native HDRP pair sourceFrame=%llu pair=%llu endEyeMask=%u desktopCameras=%d skipDesktop=%d eyeDLSSRequested=%d camera=%p quad=%d views=%u",activeFrame,frame.id,mask,count,omitDesktop,eyeDLSS,camera,frame.quad,activeViews);lastReport=GetTickCount64();}
 }
+}
+void RequestStereoRecenter(){recenterRequested.store(true);}
+bool StereoMenuSetting(const char* section,const char* key,float& value,bool write){
+ if(!strcmp(section,"UI")&&!strcmp(key,"ShowModMessages")&&write){vrstatus::SetMessagesVisible(value!=0);return true;}
+ auto field=[&](auto& variable){if(write){variable=static_cast<std::decay_t<decltype(variable)>>(value);resetEyeHistory=true;statusDirty=true;}else value=float(variable);return true;};
+ if(!strcmp(section,"Performance")){
+  if(!strcmp(key,"EyeDLSS"))return field(eyeDLSS);if(!strcmp(key,"SkipDesktopRender"))return field(skipDesktop);
+  if(!strcmp(key,"UpscalerPreset"))return field(upscalerPreset);if(!strcmp(key,"DLSSAfterPost"))return field(dlssAfterPost);
+ }
+ if(!strcmp(section,"Render")){
+  if(!strcmp(key,"ShadowFix"))return field(radialShadows);if(!strcmp(key,"SharedCulling"))return field(sharedCulling);if(!strcmp(key,"RadialShadowResolutionFloor"))return field(radialResolution);
+ }
+ if(!strcmp(section,"Debug")){if(!strcmp(key,"MatchEyeClipPlanes"))return field(matchEyeClipPlanes);if(!strcmp(key,"ClipPlaneDiagnostics"))return field(clipDiagnostics);}
+ if(!strcmp(section,"QuadViews")){
+  if(!strcmp(key,"MatchPeripheralMips"))return field(matchPeripheralMips);
+  if(!strcmp(key,"SharedExposure")){if(write&&quadexposure::Enabled()!=(value!=0)){quadexposure::Toggle();resetEyeHistory=true;}if(!write)value=quadexposure::Enabled();return true;}
+  if(!strcmp(key,"MatchFogSampling")){if(write&&quadfog::Enabled()!=(value!=0)){quadfog::Toggle();resetEyeHistory=true;}if(!write)value=quadfog::Enabled();return true;}
+ }
+ return false;
 }
 bool InstallCameraHooks(){
     auto hdClass=il::Class("UnityEngine.Rendering.HighDefinition","HDAdditionalCameraData");
@@ -351,6 +385,9 @@ bool InstallCameraHooks(){
     shadowcull::Install();
     quadexposure::Install();
     quadfog::Install();
+    ui::InstallHealthVignetteHook();
+    ui::InstallModalScreens();
+    motioncontrols::Install();
     Log("Native VRS pass boundary available=%d",nativevrs::Install());
     auto a=MH_CreateHook(((il::Method*)method)->pointer,&Render,(void**)&render);auto b=MH_EnableHook(((il::Method*)method)->pointer);
     auto c=MH_CreateHook(((il::Method*)end)->pointer,&EndCamera,(void**)&endCamera);auto d=MH_EnableHook(((il::Method*)end)->pointer);

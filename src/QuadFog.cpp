@@ -27,7 +27,7 @@ bool Install(){
  auto m=il::Find(pipeline,"ComputeVolumetricViewportSize",2);auto rt=(void*(*)(void*))GetProcAddress(module,"il2cpp_method_get_return_type");auto size=(int(*)(void*,uint32_t*))GetProcAddress(module,"il2cpp_class_value_size");uint32_t align{};auto vector=il::Class("UnityEngine","Vector3Int");
  bool valid=m&&rt&&size&&vector&&size(vector,&align)==12&&Field(hd,"camera",56,"UnityEngine.Camera")&&Field(hd,"<actualWidth>k__BackingField",1316,"System.Int32")&&Field(hd,"<actualHeight>k__BackingField",1320,"System.Int32")&&Field(hd,"volumetricHistoryIsValid",1297,"System.Boolean")&&Field(hd,"volumetricValidFrames",1300,"System.Int32")&&
   !strcmp(il::type_get_name(rt(m)),"UnityEngine.Vector3Int")&&!strcmp(il::type_get_name(il::method_get_param(m,0)),"UnityEngine.Rendering.HighDefinition.HDCamera")&&!strcmp(il::type_get_name(il::method_get_param(m,1)),"System.Single&");
- auto target=m?((il::Method*)m)->pointer:nullptr;const uint8_t prefix[]={0x40,0x55,0x57,0x41,0x56,0x48,0x83,0xec,0x40};valid=valid&&((uintptr_t)target-(uintptr_t)module==0x806e8e0)&&!memcmp(target,prefix,sizeof(prefix));
+ auto target=m?((il::Method*)m)->pointer:nullptr;const uint8_t prefix[]={0x40,0x55,0x57,0x41,0x56,0x48,0x83,0xec,0x40};valid=valid&&((uintptr_t)target-(uintptr_t)module==0x845a720)&&!memcmp(target,prefix,sizeof(prefix));
  if(valid){auto c=MH_CreateHook(target,(void*)&Viewport,(void**)&original),e=c==MH_OK?MH_EnableHook(target):MH_ERROR_NOT_CREATED;installed=c==MH_OK&&e==MH_OK;Log("Quad fog sampling hook=%d/%d requested=%d; only peripheral volumetric grid",c,e,requested);}
  else Log("Quad fog sampling exact-build validation refused");return installed;
 }

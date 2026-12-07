@@ -13,6 +13,7 @@ class UIBlit {
     Com<ID3D11SamplerState> sampler;Com<ID3D11BlendState> blend;
     Com<ID3D11ShaderResourceView> fullView,hudView,cursorView;Com<ID3D11Texture2D> cursorTexture;
     ID3D11Texture2D* cachedFull{};ID3D11Texture2D* cachedHUD{};HCURSOR cachedCursor{};uint64_t cursorRefresh{};
+    Com<ID3D11ShaderResourceView> spriteView;ID3D11Texture2D* cachedSprite{};
     int cursorWidth{},cursorHeight{},hotX{},hotY{};
     struct Params {float rect[4];float uv[4];float mask[4]{};float mode[4]{};};
     bool View(ID3D11Texture2D* texture,DXGI_FORMAT format,Com<ID3D11ShaderResourceView>& view){D3D11_SHADER_RESOURCE_VIEW_DESC d{};d.Format=format;d.ViewDimension=D3D11_SRV_DIMENSION_TEXTURE2D;d.Texture2D.MipLevels=1;return SUCCEEDED(device->CreateShaderResourceView(texture,&d,&view));}
@@ -63,6 +64,12 @@ public:
         D3D11_SAMPLER_DESC sd{};sd.Filter=D3D11_FILTER_MIN_MAG_MIP_POINT;sd.AddressU=sd.AddressV=sd.AddressW=D3D11_TEXTURE_ADDRESS_CLAMP;sd.MaxLOD=D3D11_FLOAT32_MAX;if(FAILED(device->CreateSamplerState(&sd,&sampler)))return false;
         D3D11_BLEND_DESC b{};b.RenderTarget[0].BlendEnable=TRUE;b.RenderTarget[0].SrcBlend=b.RenderTarget[0].SrcBlendAlpha=D3D11_BLEND_ONE;b.RenderTarget[0].DestBlend=b.RenderTarget[0].DestBlendAlpha=D3D11_BLEND_INV_SRC_ALPHA;b.RenderTarget[0].BlendOp=b.RenderTarget[0].BlendOpAlpha=D3D11_BLEND_OP_ADD;b.RenderTarget[0].RenderTargetWriteMask=D3D11_COLOR_WRITE_ENABLE_ALL;
         return SUCCEEDED(device->CreateBlendState(&b,&blend));
+    }
+    bool Sprite(ID3D11Texture2D* source,ID3D11Texture2D* target,DXGI_FORMAT format,const float uv[4]){
+        if(!source||!target)return false;if(source!=cachedSprite){D3D11_TEXTURE2D_DESC desc{};source->GetDesc(&desc);auto sourceFormat=desc.Format;
+            switch(sourceFormat){case DXGI_FORMAT_R8G8B8A8_TYPELESS:sourceFormat=DXGI_FORMAT_R8G8B8A8_UNORM_SRGB;break;case DXGI_FORMAT_B8G8R8A8_TYPELESS:sourceFormat=DXGI_FORMAT_B8G8R8A8_UNORM_SRGB;break;case DXGI_FORMAT_BC1_TYPELESS:sourceFormat=DXGI_FORMAT_BC1_UNORM_SRGB;break;case DXGI_FORMAT_BC2_TYPELESS:sourceFormat=DXGI_FORMAT_BC2_UNORM_SRGB;break;case DXGI_FORMAT_BC3_TYPELESS:sourceFormat=DXGI_FORMAT_BC3_UNORM_SRGB;break;case DXGI_FORMAT_BC7_TYPELESS:sourceFormat=DXGI_FORMAT_BC7_UNORM_SRGB;break;default:break;}
+            spriteView.Reset();if(!View(source,sourceFormat,spriteView))return false;cachedSprite=source;}
+        Params params{{0,0,1,1},{uv[0],uv[1],uv[2],uv[3]}};auto view=spriteView.Get();return Draw(target,format,cursorPixel.Get(),&view,1,params,false);
     }
     bool ExtractAim(ID3D11Texture2D* full,ID3D11Texture2D* hud,ID3D11Texture2D* target,DXGI_FORMAT format,float centerX,float centerY,bool flip){
         if(full!=cachedFull||hud!=cachedHUD){fullView.Reset();hudView.Reset();if(!View(full,format,fullView)||!View(hud,format,hudView))return false;cachedFull=full;cachedHUD=hud;}

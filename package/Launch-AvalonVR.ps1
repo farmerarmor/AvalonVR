@@ -1,5 +1,8 @@
 param([string]$GameRoot)
 $ErrorActionPreference='Stop'
+foreach ($file in @('AvalonVR.dll','AvalonVRLauncher.exe','AvalonVRCharacterPools.dll','AvalonVR.ini','AvalonVR-bow-reticle.bin')) {
+ if (-not (Test-Path -LiteralPath (Join-Path $PSScriptRoot $file) -PathType Leaf)) { throw "Incomplete AvalonVR package: $file is missing. Extract the full runtime ZIP." }
+}
 if (-not (Get-Process -Name steam -ErrorAction SilentlyContinue)) { throw 'Start Steam before launching AvalonVR.' }
 if (-not $GameRoot) {
  $steamPath=(Get-ItemProperty -LiteralPath 'HKCU:\Software\Valve\Steam' -ErrorAction SilentlyContinue).SteamPath

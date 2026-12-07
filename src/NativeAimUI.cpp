@@ -1,5 +1,8 @@
 #include "NativeAimUI.h"
+#include "UIOverlay.h"
 #include "Il2Cpp.h"
+#include "MotionControls.h"
+#include "MotionMath.h"
 #include <vector>
 #include <string>
 #include <algorithm>
@@ -42,7 +45,7 @@ bool Raycast(Vec3 origin,Vec3 direction,Vec3& point){
     uint32_t alignment{};if(!cls||!raycast||!field||!size||size(cls,&alignment)!=44||il::field_get_offset(field)!=sizeof(il::Object))return false;
     alignas(16) unsigned char hit[48]{};float distance=100;int mask=-5,ignoreTriggers=1;
     // Match the native raycaster's configured target/obstacle layers when available.
-    auto markerField=il::class_get_field_from_name(((il::Object*)raycaster)->klass,"markerPlacementDetection");void* check{};if(markerField)il::field_get_value(raycaster,markerField,&check);
+    auto markerField=raycaster?il::class_get_field_from_name(((il::Object*)raycaster)->klass,"markerPlacementDetection"):nullptr;void* check{};if(markerField)il::field_get_value(raycaster,markerField,&check);
     if(check){int accept{},prevent{};auto c=((il::Object*)check)->klass;auto a=il::class_get_field_from_name(c,"accept"),p=il::class_get_field_from_name(c,"prevent");if(a&&p){il::field_get_value(check,a,&accept);il::field_get_value(check,p,&prevent);if(accept|prevent)mask=accept|prevent;}}
     void* args[]={&origin,&direction,hit,&distance,&mask,&ignoreTriggers};void* exception{};auto result=il::runtime_invoke(raycast,nullptr,args,&exception);
     if(exception||!il::Value<bool>(result))return false;memcpy(&point,hit,sizeof(point));return true;
@@ -50,8 +53,7 @@ bool Raycast(Vec3 origin,Vec3 direction,Vec3& point){
 }
 NativeAimUIState aimui::Prepare(void* camera,void* hero){
     RestoreCrosshair();Discover(hero);NativeAimUIState state{};if(!Active(crosshair)||!Active(raycaster))return state;
-    static auto visible=il::Find("UnityEngine","Cursor","get_visible",0),lock=il::Find("UnityEngine","Cursor","get_lockState",0);
-    if(il::Value<bool>(il::Invoke(visible))&&il::Value<int>(il::Invoke(lock))!=1)return state;
+    if(ui::MenuActive())return state;
     // Read the native artwork bounds; never modify CanvasRenderer culling.
     static auto children=Exact(il::Class("UnityEngine","GameObject"),"GetComponentsInChildren",{"System.Type","System.Boolean"});
     bool inactive=false;void* rendererArgs[]={il::type_get_object(il::class_get_type(il::Class("UnityEngine","CanvasRenderer"))),&inactive};
@@ -78,6 +80,14 @@ NativeAimUIState aimui::Prepare(void* camera,void* hero){
     auto p=il::Value<Vec3>(il::Call(crosshair,"get_position"));state.pixelX=p.x;state.pixelY=p.y;state.worldPoint=target;state.visible=true;
     if(GetTickCount64()-lastReport>5000){Log("Native aim UI ray origin=(%.3f %.3f %.3f) direction=(%.3f %.3f %.3f) target=(%.3f %.3f %.3f) hit=%d pixel=(%.1f %.1f) artwork=(%.1f %.1f %.1f %.1f)",origin.x,origin.y,origin.z,direction.x,direction.y,direction.z,target.x,target.y,target.z,hit,p.x,p.y,state.minX,state.minY,state.maxX,state.maxY);lastReport=GetTickCount64();}
     return state;
+}
+LeftSpellAimState aimui::PrepareLeftSpell(void* hero){
+    LeftSpellAimState state{};static uint64_t configAt{};static bool enabled=true;auto now=GetTickCount64();if(now>=configAt){configAt=now+1000;enabled=GetPrivateProfileIntW(L"UI",L"LeftSpellReticle",1,(modulePath.parent_path()/L"AvalonVR.ini").c_str())!=0;}
+    if(!enabled||!hero||!motioncontrols::InputReady()||motioncontrols::CalibrationBlocksInput()||ui::MenuActive())return state;
+    auto weapon=il::Call(hero,"get_OffHandWeapon");if(!Alive(weapon)||il::Value<bool>(il::Call(weapon,"get_IsHidden")))return state;
+    bool magic=false;for(auto cls=((il::Object*)weapon)->klass;cls;cls=il::class_get_parent(cls))magic|=!strcmp(il::class_get_name(cls),"CharacterMagic");if(!magic)return state;
+    Vec3 origin{},direction{},up{};if(!motioncontrols::AimHand(0,origin,direction,up)||!motionmath::Finite(origin)||!motionmath::Finite(direction)||motionmath::Length(direction)<.1f)return state;
+    direction=motionmath::Unit(direction);state.worldPoint=origin+motionmath::Scale(direction,100);Raycast(origin,direction,state.worldPoint);state.visible=motionmath::Finite(state.worldPoint);return state;
 }
 bool aimui::HideCrosshair(){
     RestoreCrosshair();if(!Active(crosshair))return false;

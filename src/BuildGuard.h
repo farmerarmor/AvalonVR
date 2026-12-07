@@ -21,8 +21,8 @@ inline bool SupportedBuild(const std::filesystem::path& root){
     struct Expected {const wchar_t* file;const char* hash;};
     const Expected expected[]={
         {L"Fall of Avalon.exe","e01f1a4cfa8ebb93f7d5c9ea3925cef2883e1d230741ede76ad4f4c7d1bcd594"},
-        {L"UnityPlayer.dll","b18b328000c79f5dc1d3eb6762dfbc97cd878ae150eb8559b913dca2ea298d04"},
-        {L"GameAssembly.dll","1f4a3e782506cdf8f6cc85655a8e46d40cd84e49dc6ee3a0ed7182ba858b7033"}
+        {L"UnityPlayer.dll","5158c9f49db8ce4ed77a5bf10d0ad0faee7a9f246ec9a9c97e7cb9ae1cccec1d"},
+        {L"GameAssembly.dll","9c9fbcaf2c5578acbb99a315767459fc66bd4c4aede3aa9683df7398b3c1522b"}
     };
     for(auto& e:expected)if(SHA256(root/e.file)!=e.hash){fwprintf(stderr,L"Unsupported or unreadable build: %s\n",e.file);return false;}
     return true;

@@ -30,9 +30,10 @@ DWORD WINAPI Worker(void*){
  scale=characterpool::Scale(GetPrivateProfileIntW(L"Characters",L"PoolCapacityScale",1,(modulePath.parent_path()/L"AvalonVR.ini").c_str()));
  if(scale==1){Log("Character pool bootstrap dormant scale=1");return 0;}
  auto mod=GetModuleHandleW(L"GameAssembly.dll");if(!mod){Log("Character pool bootstrap: GameAssembly absent; native retained");return 1;}
- auto getter=(uint8_t*)mod+0x11707e0,ctor=(uint8_t*)mod+0x112f270;
- constexpr uint8_t getPrefix[]={0x40,0x53,0x48,0x83,0xec,0x50,0x80,0x3d,0x04,0xe2,0xb8,0x0a,0x00};
- constexpr uint8_t ctorPrefix[]={0x48,0x89,0x5c,0x24,0x08,0x56,0x48,0x83,0xec,0x50,0x80,0x3d,0x15,0xf6,0xbc,0x0a,0x00};
+ // Unity6000.3/game1.31 changed the allocator to Configuration.GetFloatExact.
+ auto getter=(uint8_t*)mod+0x11d2a30,ctor=(uint8_t*)mod+0x1191180;
+ constexpr uint8_t getPrefix[]={0x40,0x53,0x48,0x83,0xec,0x50,0x80,0x3d,0x04,0x10,0x18,0x0b,0x00,0x48,0x8b,0xd9};
+ constexpr uint8_t ctorPrefix[]={0x48,0x89,0x5c,0x24,0x08,0x56,0x48,0x83,0xec,0x50,0x80,0x3d,0x55,0x27,0x1c,0x0b,0x00};
  if(memcmp(getter,getPrefix,sizeof(getPrefix))||memcmp(ctor,ctorPrefix,sizeof(ctorPrefix))){Log("Character pool signatures mismatch; native retained");return 2;}
  auto init=MH_Initialize();if(init!=MH_OK&&init!=MH_ERROR_ALREADY_INITIALIZED)return 3;
  auto g=MH_CreateHook(getter,&Get,(void**)&originalGetter),c=MH_CreateHook(ctor,&Construct,(void**)&originalConstructor);
